@@ -1,0 +1,2085 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "schema_version": 1,
+      "instance": {
+        "kind": "tsp",
+        "name": "Route \u00b7 8 cities \u00b7 instance 23",
+        "points": [
+          [
+            92.49,
+            94.86
+          ],
+          [
+            89.24,
+            8.36
+          ],
+          [
+            59.2,
+            42.37
+          ],
+          [
+            53.01,
+            13.03
+          ],
+          [
+            19.2,
+            44.46
+          ],
+          [
+            22.1,
+            45.5
+          ],
+          [
+            2.48,
+            8.58
+          ],
+          [
+            71.0,
+            42.12
+          ]
+        ],
+        "metric": "euclidean"
+      },
+      "instance_sha256": "d1de1938be9e1b41cc51eae97f7e898ccb45305a4bb1b1eb53b56ec016314344",
+      "sense": "min",
+      "budget": 1000,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "reference": {
+        "kind": "optimum",
+        "label": "Held\u2013Karp optimum",
+        "value": 322.46635633308523,
+        "result": {
+          "algorithm": "held_karp",
+          "solution": [
+            0,
+            7,
+            2,
+            5,
+            4,
+            6,
+            3,
+            1
+          ],
+          "objective": 322.46635633308523,
+          "sense": "min",
+          "evaluations": 1,
+          "budget": null,
+          "elapsed_seconds": 0.0005433789999642613,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 322.46635633308523
+            }
+          ],
+          "optimal": true,
+          "stop_reason": "proven_optimum",
+          "parameters": {},
+          "work_units": 1344
+        }
+      },
+      "runs": [
+        {
+          "algorithm": "nearest_neighbor",
+          "solution": [
+            0,
+            7,
+            2,
+            3,
+            1,
+            5,
+            4,
+            6
+          ],
+          "objective": 379.3453916308566,
+          "sense": "min",
+          "evaluations": 1,
+          "budget": 1000,
+          "elapsed_seconds": 3.2274999966830364e-05,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 379.3453916308566
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "constructed",
+          "parameters": {
+            "seed": 0
+          },
+          "work_units": 0,
+          "seed": 0,
+          "reference_gap_percent": 17.638750269817088
+        },
+        {
+          "algorithm": "two_opt",
+          "solution": [
+            0,
+            7,
+            2,
+            5,
+            4,
+            6,
+            3,
+            1
+          ],
+          "objective": 322.46635633308523,
+          "sense": "min",
+          "evaluations": 50,
+          "budget": 1000,
+          "elapsed_seconds": 0.0001535899998543755,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 379.3453916308566
+            },
+            {
+              "evaluations": 9,
+              "best": 366.4190411016043
+            },
+            {
+              "evaluations": 20,
+              "best": 366.21241044439466
+            },
+            {
+              "evaluations": 29,
+              "best": 322.46635633308523
+            },
+            {
+              "evaluations": 50,
+              "best": 322.46635633308523
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "local_optimum",
+          "parameters": {
+            "seed": 0
+          },
+          "work_units": 0,
+          "seed": 0,
+          "reference_gap_percent": 0.0
+        },
+        {
+          "algorithm": "simulated_annealing",
+          "solution": [
+            0,
+            7,
+            2,
+            5,
+            4,
+            6,
+            3,
+            1
+          ],
+          "objective": 322.46635633308523,
+          "sense": "min",
+          "evaluations": 1000,
+          "budget": 1000,
+          "elapsed_seconds": 0.0053057840000292344,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 379.3453916308566
+            },
+            {
+              "evaluations": 2,
+              "best": 355.418501977243
+            },
+            {
+              "evaluations": 10,
+              "best": 350.665956892749
+            },
+            {
+              "evaluations": 31,
+              "best": 335.2226710302037
+            },
+            {
+              "evaluations": 45,
+              "best": 333.4241170663463
+            },
+            {
+              "evaluations": 49,
+              "best": 328.22394061536056
+            },
+            {
+              "evaluations": 67,
+              "best": 322.46635633308523
+            },
+            {
+              "evaluations": 1000,
+              "best": 322.46635633308523
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "budget",
+          "parameters": {
+            "temperature": 14.825069015984681,
+            "cooling_end": 0.001,
+            "seed": 0
+          },
+          "work_units": 0,
+          "seed": 0,
+          "reference_gap_percent": 0.0
+        },
+        {
+          "algorithm": "simulated_annealing",
+          "solution": [
+            0,
+            7,
+            2,
+            5,
+            4,
+            6,
+            3,
+            1
+          ],
+          "objective": 322.46635633308523,
+          "sense": "min",
+          "evaluations": 1000,
+          "budget": 1000,
+          "elapsed_seconds": 0.0050622329999896465,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 379.3453916308566
+            },
+            {
+              "evaluations": 4,
+              "best": 350.665956892749
+            },
+            {
+              "evaluations": 10,
+              "best": 322.46635633308523
+            },
+            {
+              "evaluations": 1000,
+              "best": 322.46635633308523
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "budget",
+          "parameters": {
+            "temperature": 14.825069015984681,
+            "cooling_end": 0.001,
+            "seed": 1
+          },
+          "work_units": 0,
+          "seed": 1,
+          "reference_gap_percent": 0.0
+        },
+        {
+          "algorithm": "simulated_annealing",
+          "solution": [
+            0,
+            1,
+            3,
+            6,
+            4,
+            5,
+            2,
+            7
+          ],
+          "objective": 322.46635633308523,
+          "sense": "min",
+          "evaluations": 1000,
+          "budget": 1000,
+          "elapsed_seconds": 0.004929881999942154,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 379.3453916308566
+            },
+            {
+              "evaluations": 9,
+              "best": 350.665956892749
+            },
+            {
+              "evaluations": 77,
+              "best": 348.918413074856
+            },
+            {
+              "evaluations": 95,
+              "best": 345.36112481800734
+            },
+            {
+              "evaluations": 149,
+              "best": 339.4574596039495
+            },
+            {
+              "evaluations": 152,
+              "best": 322.46635633308523
+            },
+            {
+              "evaluations": 1000,
+              "best": 322.46635633308523
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "budget",
+          "parameters": {
+            "temperature": 14.825069015984681,
+            "cooling_end": 0.001,
+            "seed": 2
+          },
+          "work_units": 0,
+          "seed": 2,
+          "reference_gap_percent": 0.0
+        }
+      ],
+      "summary": [
+        {
+          "algorithm": "nearest_neighbor",
+          "runs": 1,
+          "best": 379.3453916308566,
+          "mean": 379.3453916308566,
+          "median": 379.3453916308566,
+          "stdev": 0.0,
+          "mean_gap_percent": 17.638750269817088,
+          "median_seconds": 3.2274999966830364e-05,
+          "median_evaluations": 1
+        },
+        {
+          "algorithm": "two_opt",
+          "runs": 1,
+          "best": 322.46635633308523,
+          "mean": 322.46635633308523,
+          "median": 322.46635633308523,
+          "stdev": 0.0,
+          "mean_gap_percent": 0.0,
+          "median_seconds": 0.0001535899998543755,
+          "median_evaluations": 50
+        },
+        {
+          "algorithm": "simulated_annealing",
+          "runs": 3,
+          "best": 322.46635633308523,
+          "mean": 322.46635633308523,
+          "median": 322.46635633308523,
+          "stdev": 0.0,
+          "mean_gap_percent": 0.0,
+          "median_seconds": 0.0050622329999896465,
+          "median_evaluations": 1000
+        }
+      ],
+      "metadata": {
+        "package_version": "0.1.0",
+        "python": "3.12.14",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "budget_unit": "complete feasible-solution objective evaluations",
+        "note": "Exact reference computed separately. Construction/repair overhead is timed, not counted as objective evaluations. Deterministic baselines run once. Timings vary by machine."
+      }
+    },
+    {
+      "schema_version": 1,
+      "instance": {
+        "kind": "tsp",
+        "name": "Route \u00b7 12 cities \u00b7 instance 23",
+        "points": [
+          [
+            92.49,
+            94.86
+          ],
+          [
+            89.24,
+            8.36
+          ],
+          [
+            59.2,
+            42.37
+          ],
+          [
+            53.01,
+            13.03
+          ],
+          [
+            19.2,
+            44.46
+          ],
+          [
+            22.1,
+            45.5
+          ],
+          [
+            2.48,
+            8.58
+          ],
+          [
+            71.0,
+            42.12
+          ],
+          [
+            51.26,
+            73.42
+          ],
+          [
+            35.9,
+            5.76
+          ],
+          [
+            78.31,
+            58.91
+          ],
+          [
+            65.79,
+            62.1
+          ]
+        ],
+        "metric": "euclidean"
+      },
+      "instance_sha256": "17b33f2491e528decd7af9f26a93936f75f31ee8ca841cebe08f67534eec44fa",
+      "sense": "min",
+      "budget": 1000,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "reference": {
+        "kind": "optimum",
+        "label": "Held\u2013Karp optimum",
+        "value": 340.7087785301498,
+        "result": {
+          "algorithm": "held_karp",
+          "solution": [
+            0,
+            10,
+            11,
+            2,
+            7,
+            1,
+            3,
+            9,
+            6,
+            4,
+            5,
+            8
+          ],
+          "objective": 340.7087785301498,
+          "sense": "min",
+          "evaluations": 1,
+          "budget": null,
+          "elapsed_seconds": 0.022338304999948377,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 340.7087785301498
+            }
+          ],
+          "optimal": true,
+          "stop_reason": "proven_optimum",
+          "parameters": {},
+          "work_units": 56320
+        }
+      },
+      "runs": [
+        {
+          "algorithm": "nearest_neighbor",
+          "solution": [
+            0,
+            10,
+            11,
+            8,
+            2,
+            7,
+            3,
+            9,
+            6,
+            4,
+            5,
+            1
+          ],
+          "objective": 406.12313762638007,
+          "sense": "min",
+          "evaluations": 1,
+          "budget": 1000,
+          "elapsed_seconds": 0.00015432100008183625,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 406.12313762638007
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "constructed",
+          "parameters": {
+            "seed": 0
+          },
+          "work_units": 0,
+          "seed": 0,
+          "reference_gap_percent": 19.199493297012793
+        },
+        {
+          "algorithm": "two_opt",
+          "solution": [
+            0,
+            10,
+            7,
+            1,
+            3,
+            9,
+            6,
+            4,
+            5,
+            2,
+            11,
+            8
+          ],
+          "objective": 349.5781463084424,
+          "sense": "min",
+          "evaluations": 184,
+          "budget": 1000,
+          "elapsed_seconds": 0.0006983999999192747,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 406.12313762638007
+            },
+            {
+              "evaluations": 20,
+              "best": 400.62262009890793
+            },
+            {
+              "evaluations": 43,
+              "best": 375.2378718270564
+            },
+            {
+              "evaluations": 58,
+              "best": 370.66284140804214
+            },
+            {
+              "evaluations": 74,
+              "best": 356.61681497442476
+            },
+            {
+              "evaluations": 129,
+              "best": 349.5781463084424
+            },
+            {
+              "evaluations": 184,
+              "best": 349.5781463084424
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "local_optimum",
+          "parameters": {
+            "seed": 0
+          },
+          "work_units": 0,
+          "seed": 0,
+          "reference_gap_percent": 2.6032108173308295
+        },
+        {
+          "algorithm": "simulated_annealing",
+          "solution": [
+            0,
+            8,
+            11,
+            2,
+            5,
+            4,
+            6,
+            9,
+            3,
+            1,
+            7,
+            10
+          ],
+          "objective": 349.5781463084424,
+          "sense": "min",
+          "evaluations": 1000,
+          "budget": 1000,
+          "elapsed_seconds": 0.006781652999961807,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 406.12313762638007
+            },
+            {
+              "evaluations": 30,
+              "best": 389.7124786116715
+            },
+            {
+              "evaluations": 56,
+              "best": 382.17216654108137
+            },
+            {
+              "evaluations": 93,
+              "best": 378.9569469216917
+            },
+            {
+              "evaluations": 103,
+              "best": 373.4564293942196
+            },
+            {
+              "evaluations": 127,
+              "best": 370.9600981341716
+            },
+            {
+              "evaluations": 135,
+              "best": 362.7102380733545
+            },
+            {
+              "evaluations": 141,
+              "best": 361.4339905344155
+            },
+            {
+              "evaluations": 208,
+              "best": 361.30869372336497
+            },
+            {
+              "evaluations": 260,
+              "best": 354.62586700478124
+            },
+            {
+              "evaluations": 276,
+              "best": 349.5781463084424
+            },
+            {
+              "evaluations": 1000,
+              "best": 349.5781463084424
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "budget",
+          "parameters": {
+            "temperature": 14.242744693305598,
+            "cooling_end": 0.001,
+            "seed": 0
+          },
+          "work_units": 0,
+          "seed": 0,
+          "reference_gap_percent": 2.6032108173308295
+        },
+        {
+          "algorithm": "simulated_annealing",
+          "solution": [
+            0,
+            11,
+            8,
+            5,
+            4,
+            6,
+            9,
+            3,
+            1,
+            7,
+            2,
+            10
+          ],
+          "objective": 346.4711996571932,
+          "sense": "min",
+          "evaluations": 1000,
+          "budget": 1000,
+          "elapsed_seconds": 0.006387065000126313,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 406.12313762638007
+            },
+            {
+              "evaluations": 78,
+              "best": 390.96108180360346
+            },
+            {
+              "evaluations": 146,
+              "best": 389.97672681138
+            },
+            {
+              "evaluations": 154,
+              "best": 384.91964760698886
+            },
+            {
+              "evaluations": 174,
+              "best": 377.1150873366902
+            },
+            {
+              "evaluations": 178,
+              "best": 348.79795044631805
+            },
+            {
+              "evaluations": 257,
+              "best": 346.4711996571932
+            },
+            {
+              "evaluations": 1000,
+              "best": 346.4711996571932
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "budget",
+          "parameters": {
+            "temperature": 14.242744693305598,
+            "cooling_end": 0.001,
+            "seed": 1
+          },
+          "work_units": 0,
+          "seed": 1,
+          "reference_gap_percent": 1.6913039786949562
+        },
+        {
+          "algorithm": "simulated_annealing",
+          "solution": [
+            0,
+            10,
+            11,
+            2,
+            7,
+            1,
+            3,
+            9,
+            6,
+            4,
+            5,
+            8
+          ],
+          "objective": 340.7087785301498,
+          "sense": "min",
+          "evaluations": 1000,
+          "budget": 1000,
+          "elapsed_seconds": 0.00561901800006126,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 406.12313762638007
+            },
+            {
+              "evaluations": 14,
+              "best": 377.7332229982713
+            },
+            {
+              "evaluations": 35,
+              "best": 366.96288068801863
+            },
+            {
+              "evaluations": 79,
+              "best": 340.7087785301498
+            },
+            {
+              "evaluations": 1000,
+              "best": 340.7087785301498
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "budget",
+          "parameters": {
+            "temperature": 14.242744693305598,
+            "cooling_end": 0.001,
+            "seed": 2
+          },
+          "work_units": 0,
+          "seed": 2,
+          "reference_gap_percent": 0.0
+        }
+      ],
+      "summary": [
+        {
+          "algorithm": "nearest_neighbor",
+          "runs": 1,
+          "best": 406.12313762638007,
+          "mean": 406.12313762638007,
+          "median": 406.12313762638007,
+          "stdev": 0.0,
+          "mean_gap_percent": 19.199493297012793,
+          "median_seconds": 0.00015432100008183625,
+          "median_evaluations": 1
+        },
+        {
+          "algorithm": "two_opt",
+          "runs": 1,
+          "best": 349.5781463084424,
+          "mean": 349.5781463084424,
+          "median": 349.5781463084424,
+          "stdev": 0.0,
+          "mean_gap_percent": 2.6032108173308295,
+          "median_seconds": 0.0006983999999192747,
+          "median_evaluations": 184
+        },
+        {
+          "algorithm": "simulated_annealing",
+          "runs": 3,
+          "best": 340.7087785301498,
+          "mean": 345.58604149859514,
+          "median": 346.4711996571932,
+          "stdev": 4.500449968720161,
+          "mean_gap_percent": 1.4315049320085953,
+          "median_seconds": 0.006387065000126313,
+          "median_evaluations": 1000
+        }
+      ],
+      "metadata": {
+        "package_version": "0.1.0",
+        "python": "3.12.14",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "budget_unit": "complete feasible-solution objective evaluations",
+        "note": "Exact reference computed separately. Construction/repair overhead is timed, not counted as objective evaluations. Deterministic baselines run once. Timings vary by machine."
+      }
+    },
+    {
+      "schema_version": 1,
+      "instance": {
+        "kind": "tsp",
+        "name": "Route \u00b7 20 cities \u00b7 instance 23",
+        "points": [
+          [
+            92.49,
+            94.86
+          ],
+          [
+            89.24,
+            8.36
+          ],
+          [
+            59.2,
+            42.37
+          ],
+          [
+            53.01,
+            13.03
+          ],
+          [
+            19.2,
+            44.46
+          ],
+          [
+            22.1,
+            45.5
+          ],
+          [
+            2.48,
+            8.58
+          ],
+          [
+            71.0,
+            42.12
+          ],
+          [
+            51.26,
+            73.42
+          ],
+          [
+            35.9,
+            5.76
+          ],
+          [
+            78.31,
+            58.91
+          ],
+          [
+            65.79,
+            62.1
+          ],
+          [
+            97.07,
+            36.28
+          ],
+          [
+            75.98,
+            36.87
+          ],
+          [
+            57.2,
+            66.05
+          ],
+          [
+            31.44,
+            8.57
+          ],
+          [
+            47.41,
+            71.79
+          ],
+          [
+            59.06,
+            44.75
+          ],
+          [
+            64.24,
+            18.2
+          ],
+          [
+            17.85,
+            32.34
+          ]
+        ],
+        "metric": "euclidean"
+      },
+      "instance_sha256": "a67e03df04612653afaec57fabb7c687ed9eb4f904e0130bb8bc82dd986f2735",
+      "sense": "min",
+      "budget": 1000,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "reference": {
+        "kind": "lower_bound",
+        "label": "MST lower bound (not a known optimum)",
+        "value": 291.60070474397446
+      },
+      "runs": [
+        {
+          "algorithm": "nearest_neighbor",
+          "solution": [
+            0,
+            10,
+            11,
+            14,
+            8,
+            16,
+            17,
+            2,
+            7,
+            13,
+            12,
+            1,
+            18,
+            3,
+            9,
+            15,
+            19,
+            4,
+            5,
+            6
+          ],
+          "objective": 447.8693183814205,
+          "sense": "min",
+          "evaluations": 1,
+          "budget": 1000,
+          "elapsed_seconds": 4.0308000052391435e-05,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 447.8693183814205
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "constructed",
+          "parameters": {
+            "seed": 0
+          },
+          "work_units": 0,
+          "seed": 0,
+          "reference_gap_percent": 53.58993002937011
+        },
+        {
+          "algorithm": "two_opt",
+          "solution": [
+            0,
+            10,
+            7,
+            13,
+            12,
+            1,
+            18,
+            3,
+            9,
+            15,
+            6,
+            19,
+            4,
+            5,
+            2,
+            17,
+            11,
+            14,
+            16,
+            8
+          ],
+          "objective": 379.5957390893079,
+          "sense": "min",
+          "evaluations": 741,
+          "budget": 1000,
+          "elapsed_seconds": 0.0038267699999323668,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 447.8693183814205
+            },
+            {
+              "evaluations": 36,
+              "best": 443.54055119432286
+            },
+            {
+              "evaluations": 56,
+              "best": 429.4815246487586
+            },
+            {
+              "evaluations": 75,
+              "best": 424.19345039035267
+            },
+            {
+              "evaluations": 104,
+              "best": 410.1474239567353
+            },
+            {
+              "evaluations": 231,
+              "best": 384.3372091769547
+            },
+            {
+              "evaluations": 399,
+              "best": 381.88171292979405
+            },
+            {
+              "evaluations": 570,
+              "best": 379.5957390893079
+            },
+            {
+              "evaluations": 741,
+              "best": 379.5957390893079
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "local_optimum",
+          "parameters": {
+            "seed": 0
+          },
+          "work_units": 0,
+          "seed": 0,
+          "reference_gap_percent": 30.176550644002432
+        },
+        {
+          "algorithm": "simulated_annealing",
+          "solution": [
+            0,
+            11,
+            14,
+            16,
+            8,
+            17,
+            2,
+            5,
+            4,
+            19,
+            6,
+            15,
+            9,
+            3,
+            18,
+            1,
+            12,
+            13,
+            7,
+            10
+          ],
+          "objective": 386.4893028546412,
+          "sense": "min",
+          "evaluations": 1000,
+          "budget": 1000,
+          "elapsed_seconds": 0.007098683999856803,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 447.8693183814205
+            },
+            {
+              "evaluations": 257,
+              "best": 443.1808680145589
+            },
+            {
+              "evaluations": 263,
+              "best": 442.28280406576704
+            },
+            {
+              "evaluations": 298,
+              "best": 428.715822668425
+            },
+            {
+              "evaluations": 363,
+              "best": 424.8194709444381
+            },
+            {
+              "evaluations": 367,
+              "best": 421.85284481314557
+            },
+            {
+              "evaluations": 452,
+              "best": 389.4494517232135
+            },
+            {
+              "evaluations": 593,
+              "best": 387.12270093408864
+            },
+            {
+              "evaluations": 826,
+              "best": 386.4893028546412
+            },
+            {
+              "evaluations": 1000,
+              "best": 386.4893028546412
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "budget",
+          "parameters": {
+            "temperature": 13.312771835552494,
+            "cooling_end": 0.001,
+            "seed": 0
+          },
+          "work_units": 0,
+          "seed": 0,
+          "reference_gap_percent": 32.540592861042285
+        },
+        {
+          "algorithm": "simulated_annealing",
+          "solution": [
+            0,
+            11,
+            14,
+            8,
+            16,
+            5,
+            4,
+            19,
+            6,
+            15,
+            9,
+            3,
+            18,
+            1,
+            12,
+            13,
+            7,
+            2,
+            17,
+            10
+          ],
+          "objective": 371.5431866020119,
+          "sense": "min",
+          "evaluations": 1000,
+          "budget": 1000,
+          "elapsed_seconds": 0.006859880999854795,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 447.8693183814205
+            },
+            {
+              "evaluations": 9,
+              "best": 446.80193730449855
+            },
+            {
+              "evaluations": 20,
+              "best": 446.2112751789424
+            },
+            {
+              "evaluations": 39,
+              "best": 427.75209818332934
+            },
+            {
+              "evaluations": 56,
+              "best": 405.8367030459271
+            },
+            {
+              "evaluations": 79,
+              "best": 392.05565385791306
+            },
+            {
+              "evaluations": 83,
+              "best": 391.57975950487133
+            },
+            {
+              "evaluations": 136,
+              "best": 391.4936485429407
+            },
+            {
+              "evaluations": 220,
+              "best": 387.0750042709536
+            },
+            {
+              "evaluations": 257,
+              "best": 386.8836669173698
+            },
+            {
+              "evaluations": 373,
+              "best": 378.5414639757398
+            },
+            {
+              "evaluations": 416,
+              "best": 371.5431866020119
+            },
+            {
+              "evaluations": 1000,
+              "best": 371.5431866020119
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "budget",
+          "parameters": {
+            "temperature": 13.312771835552494,
+            "cooling_end": 0.001,
+            "seed": 1
+          },
+          "work_units": 0,
+          "seed": 1,
+          "reference_gap_percent": 27.415050978092438
+        },
+        {
+          "algorithm": "simulated_annealing",
+          "solution": [
+            0,
+            10,
+            2,
+            17,
+            5,
+            4,
+            19,
+            6,
+            15,
+            9,
+            3,
+            18,
+            1,
+            12,
+            13,
+            7,
+            11,
+            14,
+            16,
+            8
+          ],
+          "objective": 388.3315868165865,
+          "sense": "min",
+          "evaluations": 1000,
+          "budget": 1000,
+          "elapsed_seconds": 0.00730256199994983,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 447.8693183814205
+            },
+            {
+              "evaluations": 24,
+              "best": 441.15607249961107
+            },
+            {
+              "evaluations": 42,
+              "best": 439.39025303129694
+            },
+            {
+              "evaluations": 102,
+              "best": 430.8389966481879
+            },
+            {
+              "evaluations": 299,
+              "best": 430.8012816705864
+            },
+            {
+              "evaluations": 314,
+              "best": 424.7090919362301
+            },
+            {
+              "evaluations": 329,
+              "best": 410.92804274821606
+            },
+            {
+              "evaluations": 406,
+              "best": 410.8048040082871
+            },
+            {
+              "evaluations": 457,
+              "best": 405.0411275174166
+            },
+            {
+              "evaluations": 460,
+              "best": 400.5840689466339
+            },
+            {
+              "evaluations": 492,
+              "best": 398.29809510614785
+            },
+            {
+              "evaluations": 495,
+              "best": 397.02732294018796
+            },
+            {
+              "evaluations": 593,
+              "best": 396.3461645888325
+            },
+            {
+              "evaluations": 597,
+              "best": 388.3315868165865
+            },
+            {
+              "evaluations": 1000,
+              "best": 388.3315868165865
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "budget",
+          "parameters": {
+            "temperature": 13.312771835552494,
+            "cooling_end": 0.001,
+            "seed": 2
+          },
+          "work_units": 0,
+          "seed": 2,
+          "reference_gap_percent": 33.17237595757588
+        }
+      ],
+      "summary": [
+        {
+          "algorithm": "nearest_neighbor",
+          "runs": 1,
+          "best": 447.8693183814205,
+          "mean": 447.8693183814205,
+          "median": 447.8693183814205,
+          "stdev": 0.0,
+          "mean_gap_percent": 53.58993002937011,
+          "median_seconds": 4.0308000052391435e-05,
+          "median_evaluations": 1
+        },
+        {
+          "algorithm": "two_opt",
+          "runs": 1,
+          "best": 379.5957390893079,
+          "mean": 379.5957390893079,
+          "median": 379.5957390893079,
+          "stdev": 0.0,
+          "mean_gap_percent": 30.176550644002432,
+          "median_seconds": 0.0038267699999323668,
+          "median_evaluations": 741
+        },
+        {
+          "algorithm": "simulated_annealing",
+          "runs": 3,
+          "best": 371.5431866020119,
+          "mean": 382.1213587577465,
+          "median": 386.4893028546412,
+          "stdev": 9.207160103222929,
+          "mean_gap_percent": 31.0426732655702,
+          "median_seconds": 0.007098683999856803,
+          "median_evaluations": 1000
+        }
+      ],
+      "metadata": {
+        "package_version": "0.1.0",
+        "python": "3.12.14",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "budget_unit": "complete feasible-solution objective evaluations",
+        "note": "Exact reference computed separately. Construction/repair overhead is timed, not counted as objective evaluations. Deterministic baselines run once. Timings vary by machine."
+      }
+    },
+    {
+      "schema_version": 1,
+      "instance": {
+        "kind": "tsp",
+        "name": "Route \u00b7 40 cities \u00b7 instance 23",
+        "points": [
+          [
+            92.49,
+            94.86
+          ],
+          [
+            89.24,
+            8.36
+          ],
+          [
+            59.2,
+            42.37
+          ],
+          [
+            53.01,
+            13.03
+          ],
+          [
+            19.2,
+            44.46
+          ],
+          [
+            22.1,
+            45.5
+          ],
+          [
+            2.48,
+            8.58
+          ],
+          [
+            71.0,
+            42.12
+          ],
+          [
+            51.26,
+            73.42
+          ],
+          [
+            35.9,
+            5.76
+          ],
+          [
+            78.31,
+            58.91
+          ],
+          [
+            65.79,
+            62.1
+          ],
+          [
+            97.07,
+            36.28
+          ],
+          [
+            75.98,
+            36.87
+          ],
+          [
+            57.2,
+            66.05
+          ],
+          [
+            31.44,
+            8.57
+          ],
+          [
+            47.41,
+            71.79
+          ],
+          [
+            59.06,
+            44.75
+          ],
+          [
+            64.24,
+            18.2
+          ],
+          [
+            17.85,
+            32.34
+          ],
+          [
+            81.59,
+            19.56
+          ],
+          [
+            11.43,
+            9.86
+          ],
+          [
+            3.89,
+            27.56
+          ],
+          [
+            57.28,
+            82.07
+          ],
+          [
+            33.08,
+            36.97
+          ],
+          [
+            28.85,
+            30.48
+          ],
+          [
+            77.76,
+            54.9
+          ],
+          [
+            25.84,
+            10.71
+          ],
+          [
+            78.38,
+            70.71
+          ],
+          [
+            82.86,
+            23.8
+          ],
+          [
+            54.55,
+            91.87
+          ],
+          [
+            59.27,
+            94.55
+          ],
+          [
+            16.73,
+            97.5
+          ],
+          [
+            5.59,
+            41.62
+          ],
+          [
+            2.34,
+            80.96
+          ],
+          [
+            68.72,
+            97.37
+          ],
+          [
+            80.5,
+            94.88
+          ],
+          [
+            53.86,
+            98.82
+          ],
+          [
+            74.9,
+            34.61
+          ],
+          [
+            97.44,
+            37.7
+          ]
+        ],
+        "metric": "euclidean"
+      },
+      "instance_sha256": "92dc90b6d80d592936526e022f8a3d6dd367f2817c9c33ffa1743e17b3781a7d",
+      "sense": "min",
+      "budget": 1000,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "reference": {
+        "kind": "lower_bound",
+        "label": "MST lower bound (not a known optimum)",
+        "value": 432.42460977856564
+      },
+      "runs": [
+        {
+          "algorithm": "nearest_neighbor",
+          "solution": [
+            0,
+            36,
+            35,
+            31,
+            30,
+            37,
+            23,
+            8,
+            16,
+            14,
+            11,
+            10,
+            26,
+            7,
+            13,
+            38,
+            29,
+            20,
+            1,
+            18,
+            3,
+            9,
+            15,
+            27,
+            21,
+            6,
+            22,
+            33,
+            4,
+            5,
+            19,
+            25,
+            24,
+            2,
+            17,
+            28,
+            39,
+            12,
+            32,
+            34
+          ],
+          "objective": 662.1236268222979,
+          "sense": "min",
+          "evaluations": 1,
+          "budget": 1000,
+          "elapsed_seconds": 0.00010161499994865153,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 662.1236268222979
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "constructed",
+          "parameters": {
+            "seed": 0
+          },
+          "work_units": 0,
+          "seed": 0,
+          "reference_gap_percent": 53.11885860551638
+        },
+        {
+          "algorithm": "two_opt",
+          "solution": [
+            0,
+            36,
+            35,
+            31,
+            37,
+            32,
+            34,
+            30,
+            23,
+            8,
+            16,
+            14,
+            11,
+            10,
+            26,
+            7,
+            13,
+            38,
+            29,
+            20,
+            1,
+            18,
+            3,
+            9,
+            15,
+            27,
+            21,
+            6,
+            22,
+            33,
+            4,
+            5,
+            19,
+            25,
+            24,
+            2,
+            17,
+            39,
+            12,
+            28
+          ],
+          "objective": 583.640326306218,
+          "sense": "min",
+          "evaluations": 1000,
+          "budget": 1000,
+          "elapsed_seconds": 0.0071109779999005696,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 662.1236268222979
+            },
+            {
+              "evaluations": 74,
+              "best": 661.9642117884674
+            },
+            {
+              "evaluations": 113,
+              "best": 661.7613569505132
+            },
+            {
+              "evaluations": 153,
+              "best": 633.0495321132532
+            },
+            {
+              "evaluations": 228,
+              "best": 624.9311878044106
+            },
+            {
+              "evaluations": 268,
+              "best": 606.2494018445145
+            },
+            {
+              "evaluations": 345,
+              "best": 596.9300020801597
+            },
+            {
+              "evaluations": 457,
+              "best": 596.1435397797632
+            },
+            {
+              "evaluations": 570,
+              "best": 589.0984450541247
+            },
+            {
+              "evaluations": 684,
+              "best": 583.640326306218
+            },
+            {
+              "evaluations": 1000,
+              "best": 583.640326306218
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "budget",
+          "parameters": {
+            "seed": 0
+          },
+          "work_units": 0,
+          "seed": 0,
+          "reference_gap_percent": 34.969267037111116
+        },
+        {
+          "algorithm": "simulated_annealing",
+          "solution": [
+            0,
+            26,
+            13,
+            38,
+            2,
+            24,
+            25,
+            4,
+            5,
+            33,
+            22,
+            19,
+            6,
+            21,
+            27,
+            15,
+            9,
+            3,
+            18,
+            1,
+            20,
+            29,
+            12,
+            39,
+            7,
+            17,
+            11,
+            10,
+            28,
+            14,
+            16,
+            8,
+            23,
+            34,
+            32,
+            37,
+            30,
+            31,
+            35,
+            36
+          ],
+          "objective": 630.7685669996747,
+          "sense": "min",
+          "evaluations": 1000,
+          "budget": 1000,
+          "elapsed_seconds": 0.010282252000024528,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 662.1236268222979
+            },
+            {
+              "evaluations": 439,
+              "best": 654.2990468213255
+            },
+            {
+              "evaluations": 443,
+              "best": 651.3273287165214
+            },
+            {
+              "evaluations": 467,
+              "best": 649.8732892075423
+            },
+            {
+              "evaluations": 589,
+              "best": 649.4764560876231
+            },
+            {
+              "evaluations": 794,
+              "best": 641.8976223626943
+            },
+            {
+              "evaluations": 823,
+              "best": 641.8186063508595
+            },
+            {
+              "evaluations": 841,
+              "best": 630.7685669996747
+            },
+            {
+              "evaluations": 1000,
+              "best": 630.7685669996747
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "budget",
+          "parameters": {
+            "temperature": 15.497442694756824,
+            "cooling_end": 0.001,
+            "seed": 0
+          },
+          "work_units": 0,
+          "seed": 0,
+          "reference_gap_percent": 45.86786985196709
+        },
+        {
+          "algorithm": "simulated_annealing",
+          "solution": [
+            0,
+            23,
+            11,
+            14,
+            28,
+            10,
+            26,
+            39,
+            12,
+            7,
+            17,
+            2,
+            13,
+            38,
+            29,
+            20,
+            1,
+            18,
+            3,
+            9,
+            15,
+            27,
+            21,
+            6,
+            22,
+            33,
+            4,
+            5,
+            19,
+            25,
+            24,
+            8,
+            16,
+            34,
+            32,
+            30,
+            37,
+            31,
+            35,
+            36
+          ],
+          "objective": 600.9743347574213,
+          "sense": "min",
+          "evaluations": 1000,
+          "budget": 1000,
+          "elapsed_seconds": 0.009071323999933156,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 662.1236268222979
+            },
+            {
+              "evaluations": 2,
+              "best": 662.0713348377463
+            },
+            {
+              "evaluations": 30,
+              "best": 652.7517814293512
+            },
+            {
+              "evaluations": 37,
+              "best": 633.6936718049296
+            },
+            {
+              "evaluations": 175,
+              "best": 633.0541317365877
+            },
+            {
+              "evaluations": 296,
+              "best": 627.66699659728
+            },
+            {
+              "evaluations": 417,
+              "best": 627.5028483317373
+            },
+            {
+              "evaluations": 457,
+              "best": 623.9716012809599
+            },
+            {
+              "evaluations": 755,
+              "best": 623.3449788761379
+            },
+            {
+              "evaluations": 761,
+              "best": 606.5513595506275
+            },
+            {
+              "evaluations": 819,
+              "best": 605.7725620977324
+            },
+            {
+              "evaluations": 860,
+              "best": 604.3502198500893
+            },
+            {
+              "evaluations": 951,
+              "best": 600.9743347574213
+            },
+            {
+              "evaluations": 1000,
+              "best": 600.9743347574213
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "budget",
+          "parameters": {
+            "temperature": 15.497442694756824,
+            "cooling_end": 0.001,
+            "seed": 1
+          },
+          "work_units": 0,
+          "seed": 1,
+          "reference_gap_percent": 38.9778290058852
+        },
+        {
+          "algorithm": "simulated_annealing",
+          "solution": [
+            0,
+            28,
+            26,
+            10,
+            17,
+            2,
+            13,
+            38,
+            29,
+            20,
+            1,
+            12,
+            39,
+            7,
+            18,
+            3,
+            9,
+            15,
+            27,
+            21,
+            6,
+            22,
+            33,
+            19,
+            25,
+            24,
+            5,
+            4,
+            34,
+            32,
+            16,
+            8,
+            14,
+            11,
+            35,
+            31,
+            37,
+            30,
+            23,
+            36
+          ],
+          "objective": 591.0515169125537,
+          "sense": "min",
+          "evaluations": 1000,
+          "budget": 1000,
+          "elapsed_seconds": 0.009560494999959701,
+          "history": [
+            {
+              "evaluations": 1,
+              "best": 662.1236268222979
+            },
+            {
+              "evaluations": 308,
+              "best": 660.4954848170452
+            },
+            {
+              "evaluations": 364,
+              "best": 649.1237698060204
+            },
+            {
+              "evaluations": 499,
+              "best": 641.3210799440949
+            },
+            {
+              "evaluations": 522,
+              "best": 639.5207623825105
+            },
+            {
+              "evaluations": 534,
+              "best": 624.5226260164981
+            },
+            {
+              "evaluations": 614,
+              "best": 612.9103634930979
+            },
+            {
+              "evaluations": 771,
+              "best": 610.3528106922223
+            },
+            {
+              "evaluations": 789,
+              "best": 600.9976927257708
+            },
+            {
+              "evaluations": 840,
+              "best": 591.0515169125537
+            },
+            {
+              "evaluations": 1000,
+              "best": 591.0515169125537
+            }
+          ],
+          "optimal": false,
+          "stop_reason": "budget",
+          "parameters": {
+            "temperature": 15.497442694756824,
+            "cooling_end": 0.001,
+            "seed": 2
+          },
+          "work_units": 0,
+          "seed": 2,
+          "reference_gap_percent": 36.683135868519855
+        }
+      ],
+      "summary": [
+        {
+          "algorithm": "nearest_neighbor",
+          "runs": 1,
+          "best": 662.1236268222979,
+          "mean": 662.1236268222979,
+          "median": 662.1236268222979,
+          "stdev": 0.0,
+          "mean_gap_percent": 53.11885860551638,
+          "median_seconds": 0.00010161499994865153,
+          "median_evaluations": 1
+        },
+        {
+          "algorithm": "two_opt",
+          "runs": 1,
+          "best": 583.640326306218,
+          "mean": 583.640326306218,
+          "median": 583.640326306218,
+          "stdev": 0.0,
+          "mean_gap_percent": 34.969267037111116,
+          "median_seconds": 0.0071109779999005696,
+          "median_evaluations": 1000
+        },
+        {
+          "algorithm": "simulated_annealing",
+          "runs": 3,
+          "best": 591.0515169125537,
+          "mean": 607.5981395565499,
+          "median": 600.9743347574213,
+          "stdev": 20.67044047470783,
+          "mean_gap_percent": 40.509611575457384,
+          "median_seconds": 0.009560494999959701,
+          "median_evaluations": 1000
+        }
+      ],
+      "metadata": {
+        "package_version": "0.1.0",
+        "python": "3.12.14",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "budget_unit": "complete feasible-solution objective evaluations",
+        "note": "Exact reference computed separately. Construction/repair overhead is timed, not counted as objective evaluations. Deterministic baselines run once. Timings vary by machine."
+      }
+    }
+  ]
+}

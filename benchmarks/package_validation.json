@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "isolated_wheel_import": true,
+  "packaged_viewer": true,
+  "cli_demo_and_exports": true,
+  "core_runtime_dependencies": []
+}

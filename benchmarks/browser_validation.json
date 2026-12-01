@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "checks": [
+    "static: all problem views, algorithm/seed selection, convergence, reference labels and JSON download",
+    "local: all problem views, algorithm/seed selection, convergence, reference labels and JSON download",
+    "local: new experiment computed, invalid parameters explained without breaking app",
+    "390px responsive layout without horizontal overflow",
+    "source labels rendered as text, script boundary escaped"
+  ],
+  "javascript_errors": [],
+  "external_requests": []
+}

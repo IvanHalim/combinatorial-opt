@@ -1,0 +1,15 @@
+{
+  "kind": "knapsack",
+  "name": "Greedy counterexample",
+  "weights": [
+    10,
+    20,
+    30
+  ],
+  "values": [
+    60,
+    100,
+    120
+  ],
+  "capacity": 50
+}

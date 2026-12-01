@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "tests": 100,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 4.934,
+  "scope": "Small exact solvers versus enumeration; feasibility, budget accounting, RNG isolation, repeatability, import/export, local HTTP and CLI."
+}

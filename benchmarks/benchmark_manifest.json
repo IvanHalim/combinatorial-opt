@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "instances": 9,
+  "search_runs": 150,
+  "evaluation_budget": 2000,
+  "solver_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "instance_seeds": [
+    7,
+    11,
+    19
+  ],
+  "scaling_sizes": [
+    8,
+    12,
+    20,
+    40
+  ],
+  "scaling_budget": 1000,
+  "caveat": "Synthetic instances; these measurements are not a general algorithm ranking. Bounds and exact optima are labeled separately."
+}
