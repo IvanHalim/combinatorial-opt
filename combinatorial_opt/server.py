@@ -3,6 +3,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import threading
 from .experiment import run_experiment
+from .design import comparison_plan
+from .instances import structured_problem
 from .problems import demo_problem, integer
 from .report import render_dashboard
 
@@ -60,8 +62,15 @@ def make_server(cases, port=8767):
                 seeds = data.get("seeds", [0, 1, 2])
                 if not isinstance(seeds, list) or not 1 <= len(seeds) <= 5:
                     raise ValueError("use 1–5 solver seeds")
-                problem = demo_problem(kind, size, data.get("instance_seed", 7))
-                result = run_experiment(problem, budget, seeds)
+                seed = data.get("instance_seed", 7)
+                structure = data.get("structure", "demo")
+                problem = demo_problem(kind, size, seed) if structure == "demo" else structured_problem(kind, size, seed, structure)
+                comparison = data.get("comparison", "original")
+                if comparison not in ("original", "controlled"):
+                    raise ValueError("comparison must be original or controlled")
+                variants = comparison_plan()[kind]["variants"] if comparison == "controlled" else None
+                result = run_experiment(problem, budget, seeds, variants=variants)
+                result["metadata"].update(source="Local synthetic generator", design=dict(structure=structure, size=size, instance_seed=seed))
                 self.send(200, result)
             except (ValueError, TypeError, KeyError, OverflowError) as exc:
                 self.send(400, {"error": str(exc)})

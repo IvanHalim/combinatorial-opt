@@ -1,8 +1,8 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "cases": [
     {
-      "schema_version": 1,
+      "schema_version": 2,
       "instance": {
         "kind": "tsp",
         "name": "Route \u00b7 8 cities \u00b7 instance 23",
@@ -43,6 +43,7 @@
         "metric": "euclidean"
       },
       "instance_sha256": "d1de1938be9e1b41cc51eae97f7e898ccb45305a4bb1b1eb53b56ec016314344",
+      "target": 322.46635633308523,
       "sense": "min",
       "budget": 1000,
       "seeds": [
@@ -70,7 +71,7 @@
           "sense": "min",
           "evaluations": 1,
           "budget": null,
-          "elapsed_seconds": 0.0005433789999642613,
+          "elapsed_seconds": 0.0003281249992141966,
           "history": [
             {
               "evaluations": 1,
@@ -80,8 +81,15 @@
           "optimal": true,
           "stop_reason": "proven_optimum",
           "parameters": {},
-          "work_units": 1344
-        }
+          "work_units": 1344,
+          "full_evaluations": 1,
+          "delta_checks": 0,
+          "history_seconds": [
+            0.0003281249992141966
+          ],
+          "diagnostics": {}
+        },
+        "elapsed_seconds": 0.0003590830001485301
       },
       "runs": [
         {
@@ -100,7 +108,7 @@
           "sense": "min",
           "evaluations": 1,
           "budget": 1000,
-          "elapsed_seconds": 3.2274999966830364e-05,
+          "elapsed_seconds": 2.0416999177541584e-05,
           "history": [
             {
               "evaluations": 1,
@@ -113,8 +121,19 @@
             "seed": 0
           },
           "work_units": 0,
+          "full_evaluations": 1,
+          "delta_checks": 0,
+          "history_seconds": [
+            1.970799894479569e-05
+          ],
+          "diagnostics": {},
+          "method": "nearest_neighbor",
           "seed": 0,
-          "reference_gap_percent": 17.638750269817088
+          "status": "feasible",
+          "reference_gap_percent": 17.638750269817088,
+          "target_hit": false,
+          "target_evaluation": null,
+          "target_seconds": null
         },
         {
           "algorithm": "two_opt",
@@ -132,7 +151,7 @@
           "sense": "min",
           "evaluations": 50,
           "budget": 1000,
-          "elapsed_seconds": 0.0001535899998543755,
+          "elapsed_seconds": 0.00011629199980234262,
           "history": [
             {
               "evaluations": 1,
@@ -158,11 +177,28 @@
           "optimal": false,
           "stop_reason": "local_optimum",
           "parameters": {
+            "scoring": "full",
+            "time_limit_seconds": null,
             "seed": 0
           },
           "work_units": 0,
+          "full_evaluations": 50,
+          "delta_checks": 0,
+          "history_seconds": [
+            1.4667000868939795e-05,
+            3.379200097697321e-05,
+            5.612499990093056e-05,
+            7.370800085482188e-05,
+            0.0001160829997388646
+          ],
+          "diagnostics": {},
+          "method": "two_opt",
           "seed": 0,
-          "reference_gap_percent": 0.0
+          "status": "feasible",
+          "reference_gap_percent": 0.0,
+          "target_hit": true,
+          "target_evaluation": 29,
+          "target_seconds": 7.370800085482188e-05
         },
         {
           "algorithm": "simulated_annealing",
@@ -180,7 +216,7 @@
           "sense": "min",
           "evaluations": 1000,
           "budget": 1000,
-          "elapsed_seconds": 0.0053057840000292344,
+          "elapsed_seconds": 0.003229457999623264,
           "history": [
             {
               "evaluations": 1,
@@ -218,13 +254,39 @@
           "optimal": false,
           "stop_reason": "budget",
           "parameters": {
+            "initialization": "nearest",
             "temperature": 14.825069015984681,
             "cooling_end": 0.001,
+            "acceptance": "metropolis",
+            "cooling": "geometric",
             "seed": 0
           },
           "work_units": 0,
+          "full_evaluations": 1000,
+          "delta_checks": 0,
+          "history_seconds": [
+            1.904199962154962e-05,
+            3.1707999369245954e-05,
+            6.191700049384963e-05,
+            0.0001308329992752988,
+            0.00017599999955564272,
+            0.000189124999451451,
+            0.0002491670002200408,
+            0.003229292000469286
+          ],
+          "diagnostics": {
+            "proposals": 999,
+            "self_proposals": 0,
+            "accepted": 81,
+            "worsening_accepted": 20
+          },
+          "method": "simulated_annealing",
           "seed": 0,
-          "reference_gap_percent": 0.0
+          "status": "feasible",
+          "reference_gap_percent": 0.0,
+          "target_hit": true,
+          "target_evaluation": 67,
+          "target_seconds": 0.0002491670002200408
         },
         {
           "algorithm": "simulated_annealing",
@@ -242,7 +304,7 @@
           "sense": "min",
           "evaluations": 1000,
           "budget": 1000,
-          "elapsed_seconds": 0.0050622329999896465,
+          "elapsed_seconds": 0.003211458000805578,
           "history": [
             {
               "evaluations": 1,
@@ -264,13 +326,35 @@
           "optimal": false,
           "stop_reason": "budget",
           "parameters": {
+            "initialization": "nearest",
             "temperature": 14.825069015984681,
             "cooling_end": 0.001,
+            "acceptance": "metropolis",
+            "cooling": "geometric",
             "seed": 1
           },
           "work_units": 0,
+          "full_evaluations": 1000,
+          "delta_checks": 0,
+          "history_seconds": [
+            1.658300061535556e-05,
+            2.7583000701270066e-05,
+            4.725000144389924e-05,
+            0.0032112919998326106
+          ],
+          "diagnostics": {
+            "proposals": 999,
+            "self_proposals": 0,
+            "accepted": 83,
+            "worsening_accepted": 21
+          },
+          "method": "simulated_annealing",
           "seed": 1,
-          "reference_gap_percent": 0.0
+          "status": "feasible",
+          "reference_gap_percent": 0.0,
+          "target_hit": true,
+          "target_evaluation": 10,
+          "target_seconds": 4.725000144389924e-05
         },
         {
           "algorithm": "simulated_annealing",
@@ -288,7 +372,7 @@
           "sense": "min",
           "evaluations": 1000,
           "budget": 1000,
-          "elapsed_seconds": 0.004929881999942154,
+          "elapsed_seconds": 0.0032025420005084015,
           "history": [
             {
               "evaluations": 1,
@@ -322,13 +406,38 @@
           "optimal": false,
           "stop_reason": "budget",
           "parameters": {
+            "initialization": "nearest",
             "temperature": 14.825069015984681,
             "cooling_end": 0.001,
+            "acceptance": "metropolis",
+            "cooling": "geometric",
             "seed": 2
           },
           "work_units": 0,
+          "full_evaluations": 1000,
+          "delta_checks": 0,
+          "history_seconds": [
+            1.5375000657513738e-05,
+            4.1708999560796656e-05,
+            0.00025887499941745773,
+            0.00031562500043946784,
+            0.0004880840006080689,
+            0.0004977090011379914,
+            0.00320241699955659
+          ],
+          "diagnostics": {
+            "proposals": 999,
+            "self_proposals": 0,
+            "accepted": 90,
+            "worsening_accepted": 17
+          },
+          "method": "simulated_annealing",
           "seed": 2,
-          "reference_gap_percent": 0.0
+          "status": "feasible",
+          "reference_gap_percent": 0.0,
+          "target_hit": true,
+          "target_evaluation": 152,
+          "target_seconds": 0.0004977090011379914
         }
       ],
       "summary": [
@@ -336,46 +445,55 @@
           "algorithm": "nearest_neighbor",
           "runs": 1,
           "best": 379.3453916308566,
+          "target_hits": 0,
+          "success_rate": 0.0,
+          "median_hit_seconds": null,
           "mean": 379.3453916308566,
           "median": 379.3453916308566,
           "stdev": 0.0,
           "mean_gap_percent": 17.638750269817088,
-          "median_seconds": 3.2274999966830364e-05,
+          "median_seconds": 2.0416999177541584e-05,
           "median_evaluations": 1
         },
         {
           "algorithm": "two_opt",
           "runs": 1,
           "best": 322.46635633308523,
+          "target_hits": 1,
+          "success_rate": 1.0,
+          "median_hit_seconds": 7.370800085482188e-05,
           "mean": 322.46635633308523,
           "median": 322.46635633308523,
           "stdev": 0.0,
           "mean_gap_percent": 0.0,
-          "median_seconds": 0.0001535899998543755,
+          "median_seconds": 0.00011629199980234262,
           "median_evaluations": 50
         },
         {
           "algorithm": "simulated_annealing",
           "runs": 3,
           "best": 322.46635633308523,
+          "target_hits": 3,
+          "success_rate": 1.0,
+          "median_hit_seconds": 0.0002491670002200408,
           "mean": 322.46635633308523,
           "median": 322.46635633308523,
           "stdev": 0.0,
           "mean_gap_percent": 0.0,
-          "median_seconds": 0.0050622329999896465,
+          "median_seconds": 0.003211458000805578,
           "median_evaluations": 1000
         }
       ],
       "metadata": {
-        "package_version": "0.1.0",
-        "python": "3.12.14",
-        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
-        "budget_unit": "complete feasible-solution objective evaluations",
-        "note": "Exact reference computed separately. Construction/repair overhead is timed, not counted as objective evaluations. Deterministic baselines run once. Timings vary by machine."
+        "package_version": "0.2.0",
+        "python": "3.12.16",
+        "platform": "macOS-13.4-arm64-arm-64bit",
+        "budget_unit": "candidate scores including initialization",
+        "note": "Full objective calls and edge-delta checks are separate counters. Solver setup is timed. References and export validation run outside search budgets."
       }
     },
     {
-      "schema_version": 1,
+      "schema_version": 2,
       "instance": {
         "kind": "tsp",
         "name": "Route \u00b7 12 cities \u00b7 instance 23",
@@ -432,6 +550,7 @@
         "metric": "euclidean"
       },
       "instance_sha256": "17b33f2491e528decd7af9f26a93936f75f31ee8ca841cebe08f67534eec44fa",
+      "target": 340.7087785301498,
       "sense": "min",
       "budget": 1000,
       "seeds": [
@@ -463,7 +582,7 @@
           "sense": "min",
           "evaluations": 1,
           "budget": null,
-          "elapsed_seconds": 0.022338304999948377,
+          "elapsed_seconds": 0.013346708001336083,
           "history": [
             {
               "evaluations": 1,
@@ -473,8 +592,15 @@
           "optimal": true,
           "stop_reason": "proven_optimum",
           "parameters": {},
-          "work_units": 56320
-        }
+          "work_units": 56320,
+          "full_evaluations": 1,
+          "delta_checks": 0,
+          "history_seconds": [
+            0.013346708001336083
+          ],
+          "diagnostics": {}
+        },
+        "elapsed_seconds": 0.01369758299915702
       },
       "runs": [
         {
@@ -497,7 +623,7 @@
           "sense": "min",
           "evaluations": 1,
           "budget": 1000,
-          "elapsed_seconds": 0.00015432100008183625,
+          "elapsed_seconds": 2.9000000722589903e-05,
           "history": [
             {
               "evaluations": 1,
@@ -510,8 +636,19 @@
             "seed": 0
           },
           "work_units": 0,
+          "full_evaluations": 1,
+          "delta_checks": 0,
+          "history_seconds": [
+            2.8374999601510353e-05
+          ],
+          "diagnostics": {},
+          "method": "nearest_neighbor",
           "seed": 0,
-          "reference_gap_percent": 19.199493297012793
+          "status": "feasible",
+          "reference_gap_percent": 19.199493297012793,
+          "target_hit": false,
+          "target_evaluation": null,
+          "target_seconds": null
         },
         {
           "algorithm": "two_opt",
@@ -533,7 +670,7 @@
           "sense": "min",
           "evaluations": 184,
           "budget": 1000,
-          "elapsed_seconds": 0.0006983999999192747,
+          "elapsed_seconds": 0.00043466599890962243,
           "history": [
             {
               "evaluations": 1,
@@ -567,11 +704,30 @@
           "optimal": false,
           "stop_reason": "local_optimum",
           "parameters": {
+            "scoring": "full",
+            "time_limit_seconds": null,
             "seed": 0
           },
           "work_units": 0,
+          "full_evaluations": 184,
+          "delta_checks": 0,
+          "history_seconds": [
+            1.8916000044555403e-05,
+            6.616599966946524e-05,
+            0.00011858299876621459,
+            0.000152082999193226,
+            0.00018783299856295343,
+            0.0003102909995504888,
+            0.00043454099977680016
+          ],
+          "diagnostics": {},
+          "method": "two_opt",
           "seed": 0,
-          "reference_gap_percent": 2.6032108173308295
+          "status": "feasible",
+          "reference_gap_percent": 2.6032108173308295,
+          "target_hit": false,
+          "target_evaluation": null,
+          "target_seconds": null
         },
         {
           "algorithm": "simulated_annealing",
@@ -593,7 +749,7 @@
           "sense": "min",
           "evaluations": 1000,
           "budget": 1000,
-          "elapsed_seconds": 0.006781652999961807,
+          "elapsed_seconds": 0.003618500000811764,
           "history": [
             {
               "evaluations": 1,
@@ -647,13 +803,43 @@
           "optimal": false,
           "stop_reason": "budget",
           "parameters": {
+            "initialization": "nearest",
             "temperature": 14.242744693305598,
             "cooling_end": 0.001,
+            "acceptance": "metropolis",
+            "cooling": "geometric",
             "seed": 0
           },
           "work_units": 0,
+          "full_evaluations": 1000,
+          "delta_checks": 0,
+          "history_seconds": [
+            2.2665999495075084e-05,
+            0.00013991599917062558,
+            0.0002325000004930189,
+            0.0003652499999589054,
+            0.0004009160002169665,
+            0.0004861249999521533,
+            0.0005149579992576037,
+            0.0005364999997254927,
+            0.0007753749996481929,
+            0.0009601250003470341,
+            0.0010176659998251125,
+            0.0036183329993946245
+          ],
+          "diagnostics": {
+            "proposals": 999,
+            "self_proposals": 0,
+            "accepted": 48,
+            "worsening_accepted": 12
+          },
+          "method": "simulated_annealing",
           "seed": 0,
-          "reference_gap_percent": 2.6032108173308295
+          "status": "feasible",
+          "reference_gap_percent": 2.6032108173308295,
+          "target_hit": false,
+          "target_evaluation": null,
+          "target_seconds": null
         },
         {
           "algorithm": "simulated_annealing",
@@ -675,7 +861,7 @@
           "sense": "min",
           "evaluations": 1000,
           "budget": 1000,
-          "elapsed_seconds": 0.006387065000126313,
+          "elapsed_seconds": 0.003599499999836553,
           "history": [
             {
               "evaluations": 1,
@@ -713,13 +899,39 @@
           "optimal": false,
           "stop_reason": "budget",
           "parameters": {
+            "initialization": "nearest",
             "temperature": 14.242744693305598,
             "cooling_end": 0.001,
+            "acceptance": "metropolis",
+            "cooling": "geometric",
             "seed": 1
           },
           "work_units": 0,
+          "full_evaluations": 1000,
+          "delta_checks": 0,
+          "history_seconds": [
+            2.095800118695479e-05,
+            0.00030833300115773454,
+            0.0005506249999598367,
+            0.0005792500014649704,
+            0.0006507079997390974,
+            0.0006652080010098871,
+            0.000946250000197324,
+            0.0035993750007037306
+          ],
+          "diagnostics": {
+            "proposals": 999,
+            "self_proposals": 0,
+            "accepted": 67,
+            "worsening_accepted": 24
+          },
+          "method": "simulated_annealing",
           "seed": 1,
-          "reference_gap_percent": 1.6913039786949562
+          "status": "feasible",
+          "reference_gap_percent": 1.6913039786949562,
+          "target_hit": false,
+          "target_evaluation": null,
+          "target_seconds": null
         },
         {
           "algorithm": "simulated_annealing",
@@ -741,7 +953,7 @@
           "sense": "min",
           "evaluations": 1000,
           "budget": 1000,
-          "elapsed_seconds": 0.00561901800006126,
+          "elapsed_seconds": 0.0035582079999585403,
           "history": [
             {
               "evaluations": 1,
@@ -767,13 +979,36 @@
           "optimal": false,
           "stop_reason": "budget",
           "parameters": {
+            "initialization": "nearest",
             "temperature": 14.242744693305598,
             "cooling_end": 0.001,
+            "acceptance": "metropolis",
+            "cooling": "geometric",
             "seed": 2
           },
           "work_units": 0,
+          "full_evaluations": 1000,
+          "delta_checks": 0,
+          "history_seconds": [
+            1.9749999410123564e-05,
+            6.774999928893521e-05,
+            0.000142625000080443,
+            0.0002974580002046423,
+            0.0035580419989855727
+          ],
+          "diagnostics": {
+            "proposals": 999,
+            "self_proposals": 0,
+            "accepted": 49,
+            "worsening_accepted": 11
+          },
+          "method": "simulated_annealing",
           "seed": 2,
-          "reference_gap_percent": 0.0
+          "status": "feasible",
+          "reference_gap_percent": 0.0,
+          "target_hit": true,
+          "target_evaluation": 79,
+          "target_seconds": 0.0002974580002046423
         }
       ],
       "summary": [
@@ -781,46 +1016,55 @@
           "algorithm": "nearest_neighbor",
           "runs": 1,
           "best": 406.12313762638007,
+          "target_hits": 0,
+          "success_rate": 0.0,
+          "median_hit_seconds": null,
           "mean": 406.12313762638007,
           "median": 406.12313762638007,
           "stdev": 0.0,
           "mean_gap_percent": 19.199493297012793,
-          "median_seconds": 0.00015432100008183625,
+          "median_seconds": 2.9000000722589903e-05,
           "median_evaluations": 1
         },
         {
           "algorithm": "two_opt",
           "runs": 1,
           "best": 349.5781463084424,
+          "target_hits": 0,
+          "success_rate": 0.0,
+          "median_hit_seconds": null,
           "mean": 349.5781463084424,
           "median": 349.5781463084424,
           "stdev": 0.0,
           "mean_gap_percent": 2.6032108173308295,
-          "median_seconds": 0.0006983999999192747,
+          "median_seconds": 0.00043466599890962243,
           "median_evaluations": 184
         },
         {
           "algorithm": "simulated_annealing",
           "runs": 3,
           "best": 340.7087785301498,
+          "target_hits": 1,
+          "success_rate": 0.3333333333333333,
+          "median_hit_seconds": 0.0002974580002046423,
           "mean": 345.58604149859514,
           "median": 346.4711996571932,
           "stdev": 4.500449968720161,
           "mean_gap_percent": 1.4315049320085953,
-          "median_seconds": 0.006387065000126313,
+          "median_seconds": 0.003599499999836553,
           "median_evaluations": 1000
         }
       ],
       "metadata": {
-        "package_version": "0.1.0",
-        "python": "3.12.14",
-        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
-        "budget_unit": "complete feasible-solution objective evaluations",
-        "note": "Exact reference computed separately. Construction/repair overhead is timed, not counted as objective evaluations. Deterministic baselines run once. Timings vary by machine."
+        "package_version": "0.2.0",
+        "python": "3.12.16",
+        "platform": "macOS-13.4-arm64-arm-64bit",
+        "budget_unit": "candidate scores including initialization",
+        "note": "Full objective calls and edge-delta checks are separate counters. Solver setup is timed. References and export validation run outside search budgets."
       }
     },
     {
-      "schema_version": 1,
+      "schema_version": 2,
       "instance": {
         "kind": "tsp",
         "name": "Route \u00b7 20 cities \u00b7 instance 23",
@@ -909,6 +1153,7 @@
         "metric": "euclidean"
       },
       "instance_sha256": "a67e03df04612653afaec57fabb7c687ed9eb4f904e0130bb8bc82dd986f2735",
+      "target": 291.60070474397446,
       "sense": "min",
       "budget": 1000,
       "seeds": [
@@ -919,7 +1164,8 @@
       "reference": {
         "kind": "lower_bound",
         "label": "MST lower bound (not a known optimum)",
-        "value": 291.60070474397446
+        "value": 291.60070474397446,
+        "elapsed_seconds": 5.64580004720483e-05
       },
       "runs": [
         {
@@ -950,7 +1196,7 @@
           "sense": "min",
           "evaluations": 1,
           "budget": 1000,
-          "elapsed_seconds": 4.0308000052391435e-05,
+          "elapsed_seconds": 3.445800030021928e-05,
           "history": [
             {
               "evaluations": 1,
@@ -963,8 +1209,19 @@
             "seed": 0
           },
           "work_units": 0,
+          "full_evaluations": 1,
+          "delta_checks": 0,
+          "history_seconds": [
+            3.3958000130951405e-05
+          ],
+          "diagnostics": {},
+          "method": "nearest_neighbor",
           "seed": 0,
-          "reference_gap_percent": 53.58993002937011
+          "status": "feasible",
+          "reference_gap_percent": 53.58993002937011,
+          "target_hit": false,
+          "target_evaluation": null,
+          "target_seconds": null
         },
         {
           "algorithm": "two_opt",
@@ -994,7 +1251,7 @@
           "sense": "min",
           "evaluations": 741,
           "budget": 1000,
-          "elapsed_seconds": 0.0038267699999323668,
+          "elapsed_seconds": 0.002380957999776001,
           "history": [
             {
               "evaluations": 1,
@@ -1036,11 +1293,32 @@
           "optimal": false,
           "stop_reason": "local_optimum",
           "parameters": {
+            "scoring": "full",
+            "time_limit_seconds": null,
             "seed": 0
           },
           "work_units": 0,
+          "full_evaluations": 741,
+          "delta_checks": 0,
+          "history_seconds": [
+            3.129099968646187e-05,
+            0.00014645800001744647,
+            0.00021220800044829957,
+            0.0002724580008361954,
+            0.0003649160007626051,
+            0.0007612500012328383,
+            0.001297250000789063,
+            0.0018380000001343433,
+            0.002380833000643179
+          ],
+          "diagnostics": {},
+          "method": "two_opt",
           "seed": 0,
-          "reference_gap_percent": 30.176550644002432
+          "status": "feasible",
+          "reference_gap_percent": 30.176550644002432,
+          "target_hit": false,
+          "target_evaluation": null,
+          "target_seconds": null
         },
         {
           "algorithm": "simulated_annealing",
@@ -1070,7 +1348,7 @@
           "sense": "min",
           "evaluations": 1000,
           "budget": 1000,
-          "elapsed_seconds": 0.007098683999856803,
+          "elapsed_seconds": 0.004564707998724771,
           "history": [
             {
               "evaluations": 1,
@@ -1116,13 +1394,41 @@
           "optimal": false,
           "stop_reason": "budget",
           "parameters": {
+            "initialization": "nearest",
             "temperature": 13.312771835552494,
             "cooling_end": 0.001,
+            "acceptance": "metropolis",
+            "cooling": "geometric",
             "seed": 0
           },
           "work_units": 0,
+          "full_evaluations": 1000,
+          "delta_checks": 0,
+          "history_seconds": [
+            3.5207998735131696e-05,
+            0.0011996249995718244,
+            0.0012277499990887009,
+            0.0013853330001438735,
+            0.0016832919991429662,
+            0.0017017919999489095,
+            0.0020891249987471383,
+            0.0027271669987385394,
+            0.003787249999732012,
+            0.0045645419995707925
+          ],
+          "diagnostics": {
+            "proposals": 999,
+            "self_proposals": 0,
+            "accepted": 31,
+            "worsening_accepted": 8
+          },
+          "method": "simulated_annealing",
           "seed": 0,
-          "reference_gap_percent": 32.540592861042285
+          "status": "feasible",
+          "reference_gap_percent": 32.540592861042285,
+          "target_hit": false,
+          "target_evaluation": null,
+          "target_seconds": null
         },
         {
           "algorithm": "simulated_annealing",
@@ -1152,7 +1458,7 @@
           "sense": "min",
           "evaluations": 1000,
           "budget": 1000,
-          "elapsed_seconds": 0.006859880999854795,
+          "elapsed_seconds": 0.004549208000753424,
           "history": [
             {
               "evaluations": 1,
@@ -1210,13 +1516,44 @@
           "optimal": false,
           "stop_reason": "budget",
           "parameters": {
+            "initialization": "nearest",
             "temperature": 13.312771835552494,
             "cooling_end": 0.001,
+            "acceptance": "metropolis",
+            "cooling": "geometric",
             "seed": 1
           },
           "work_units": 0,
+          "full_evaluations": 1000,
+          "delta_checks": 0,
+          "history_seconds": [
+            3.454199941188563e-05,
+            7.233299947984051e-05,
+            0.00012274999971850775,
+            0.00020975000006728806,
+            0.00028583300081663765,
+            0.00038999999924271833,
+            0.0004081250008312054,
+            0.0006473749999713618,
+            0.0010236670004815096,
+            0.0011924999998882413,
+            0.0017325829994661035,
+            0.0019292500001029111,
+            0.0045490419997804565
+          ],
+          "diagnostics": {
+            "proposals": 999,
+            "self_proposals": 0,
+            "accepted": 25,
+            "worsening_accepted": 7
+          },
+          "method": "simulated_annealing",
           "seed": 1,
-          "reference_gap_percent": 27.415050978092438
+          "status": "feasible",
+          "reference_gap_percent": 27.415050978092438,
+          "target_hit": false,
+          "target_evaluation": null,
+          "target_seconds": null
         },
         {
           "algorithm": "simulated_annealing",
@@ -1246,7 +1583,7 @@
           "sense": "min",
           "evaluations": 1000,
           "budget": 1000,
-          "elapsed_seconds": 0.00730256199994983,
+          "elapsed_seconds": 0.004585499998938758,
           "history": [
             {
               "evaluations": 1,
@@ -1312,13 +1649,46 @@
           "optimal": false,
           "stop_reason": "budget",
           "parameters": {
+            "initialization": "nearest",
             "temperature": 13.312771835552494,
             "cooling_end": 0.001,
+            "acceptance": "metropolis",
+            "cooling": "geometric",
             "seed": 2
           },
           "work_units": 0,
+          "full_evaluations": 1000,
+          "delta_checks": 0,
+          "history_seconds": [
+            3.379199915798381e-05,
+            0.00013854200005880557,
+            0.00022095900021668058,
+            0.0004890839991276152,
+            0.0013688749986613402,
+            0.0014476670003205072,
+            0.0015163339994614944,
+            0.0018742920001386665,
+            0.002101709000271512,
+            0.0021157089995540446,
+            0.0022591249999095453,
+            0.0022727499999746215,
+            0.002733749999606516,
+            0.002752291999058798,
+            0.0045854170002712635
+          ],
+          "diagnostics": {
+            "proposals": 999,
+            "self_proposals": 0,
+            "accepted": 45,
+            "worsening_accepted": 17
+          },
+          "method": "simulated_annealing",
           "seed": 2,
-          "reference_gap_percent": 33.17237595757588
+          "status": "feasible",
+          "reference_gap_percent": 33.17237595757588,
+          "target_hit": false,
+          "target_evaluation": null,
+          "target_seconds": null
         }
       ],
       "summary": [
@@ -1326,46 +1696,55 @@
           "algorithm": "nearest_neighbor",
           "runs": 1,
           "best": 447.8693183814205,
+          "target_hits": 0,
+          "success_rate": 0.0,
+          "median_hit_seconds": null,
           "mean": 447.8693183814205,
           "median": 447.8693183814205,
           "stdev": 0.0,
           "mean_gap_percent": 53.58993002937011,
-          "median_seconds": 4.0308000052391435e-05,
+          "median_seconds": 3.445800030021928e-05,
           "median_evaluations": 1
         },
         {
           "algorithm": "two_opt",
           "runs": 1,
           "best": 379.5957390893079,
+          "target_hits": 0,
+          "success_rate": 0.0,
+          "median_hit_seconds": null,
           "mean": 379.5957390893079,
           "median": 379.5957390893079,
           "stdev": 0.0,
           "mean_gap_percent": 30.176550644002432,
-          "median_seconds": 0.0038267699999323668,
+          "median_seconds": 0.002380957999776001,
           "median_evaluations": 741
         },
         {
           "algorithm": "simulated_annealing",
           "runs": 3,
           "best": 371.5431866020119,
+          "target_hits": 0,
+          "success_rate": 0.0,
+          "median_hit_seconds": null,
           "mean": 382.1213587577465,
           "median": 386.4893028546412,
           "stdev": 9.207160103222929,
           "mean_gap_percent": 31.0426732655702,
-          "median_seconds": 0.007098683999856803,
+          "median_seconds": 0.004564707998724771,
           "median_evaluations": 1000
         }
       ],
       "metadata": {
-        "package_version": "0.1.0",
-        "python": "3.12.14",
-        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
-        "budget_unit": "complete feasible-solution objective evaluations",
-        "note": "Exact reference computed separately. Construction/repair overhead is timed, not counted as objective evaluations. Deterministic baselines run once. Timings vary by machine."
+        "package_version": "0.2.0",
+        "python": "3.12.16",
+        "platform": "macOS-13.4-arm64-arm-64bit",
+        "budget_unit": "candidate scores including initialization",
+        "note": "Full objective calls and edge-delta checks are separate counters. Solver setup is timed. References and export validation run outside search budgets."
       }
     },
     {
-      "schema_version": 1,
+      "schema_version": 2,
       "instance": {
         "kind": "tsp",
         "name": "Route \u00b7 40 cities \u00b7 instance 23",
@@ -1534,6 +1913,7 @@
         "metric": "euclidean"
       },
       "instance_sha256": "92dc90b6d80d592936526e022f8a3d6dd367f2817c9c33ffa1743e17b3781a7d",
+      "target": 432.42460977856564,
       "sense": "min",
       "budget": 1000,
       "seeds": [
@@ -1544,7 +1924,8 @@
       "reference": {
         "kind": "lower_bound",
         "label": "MST lower bound (not a known optimum)",
-        "value": 432.42460977856564
+        "value": 432.42460977856564,
+        "elapsed_seconds": 0.0001637920013308758
       },
       "runs": [
         {
@@ -1595,7 +1976,7 @@
           "sense": "min",
           "evaluations": 1,
           "budget": 1000,
-          "elapsed_seconds": 0.00010161499994865153,
+          "elapsed_seconds": 8.270800026366487e-05,
           "history": [
             {
               "evaluations": 1,
@@ -1608,8 +1989,19 @@
             "seed": 0
           },
           "work_units": 0,
+          "full_evaluations": 1,
+          "delta_checks": 0,
+          "history_seconds": [
+            8.2208000094397e-05
+          ],
+          "diagnostics": {},
+          "method": "nearest_neighbor",
           "seed": 0,
-          "reference_gap_percent": 53.11885860551638
+          "status": "feasible",
+          "reference_gap_percent": 53.11885860551638,
+          "target_hit": false,
+          "target_evaluation": null,
+          "target_seconds": null
         },
         {
           "algorithm": "two_opt",
@@ -1659,7 +2051,7 @@
           "sense": "min",
           "evaluations": 1000,
           "budget": 1000,
-          "elapsed_seconds": 0.0071109779999005696,
+          "elapsed_seconds": 0.004901166001218371,
           "history": [
             {
               "evaluations": 1,
@@ -1709,11 +2101,34 @@
           "optimal": false,
           "stop_reason": "budget",
           "parameters": {
+            "scoring": "full",
+            "time_limit_seconds": null,
             "seed": 0
           },
           "work_units": 0,
+          "full_evaluations": 1000,
+          "delta_checks": 0,
+          "history_seconds": [
+            8.100000013655517e-05,
+            0.0004376249999040738,
+            0.0006277080010477221,
+            0.0008194160000130069,
+            0.0011807080009020865,
+            0.0013772910006082384,
+            0.0017534580001665745,
+            0.0022880830001668073,
+            0.002836208001099294,
+            0.0033893750005518086,
+            0.004901041000266559
+          ],
+          "diagnostics": {},
+          "method": "two_opt",
           "seed": 0,
-          "reference_gap_percent": 34.969267037111116
+          "status": "feasible",
+          "reference_gap_percent": 34.969267037111116,
+          "target_hit": false,
+          "target_evaluation": null,
+          "target_seconds": null
         },
         {
           "algorithm": "simulated_annealing",
@@ -1763,7 +2178,7 @@
           "sense": "min",
           "evaluations": 1000,
           "budget": 1000,
-          "elapsed_seconds": 0.010282252000024528,
+          "elapsed_seconds": 0.006290166998951463,
           "history": [
             {
               "evaluations": 1,
@@ -1805,13 +2220,40 @@
           "optimal": false,
           "stop_reason": "budget",
           "parameters": {
+            "initialization": "nearest",
             "temperature": 15.497442694756824,
             "cooling_end": 0.001,
+            "acceptance": "metropolis",
+            "cooling": "geometric",
             "seed": 0
           },
           "work_units": 0,
+          "full_evaluations": 1000,
+          "delta_checks": 0,
+          "history_seconds": [
+            8.945899935497437e-05,
+            0.0028042919984727632,
+            0.0028289999991102377,
+            0.0029787919993395917,
+            0.003728124998815474,
+            0.005009208998671966,
+            0.005187708999073948,
+            0.005299749998812331,
+            0.006289999999353313
+          ],
+          "diagnostics": {
+            "proposals": 999,
+            "self_proposals": 0,
+            "accepted": 33,
+            "worsening_accepted": 11
+          },
+          "method": "simulated_annealing",
           "seed": 0,
-          "reference_gap_percent": 45.86786985196709
+          "status": "feasible",
+          "reference_gap_percent": 45.86786985196709,
+          "target_hit": false,
+          "target_evaluation": null,
+          "target_seconds": null
         },
         {
           "algorithm": "simulated_annealing",
@@ -1861,7 +2303,7 @@
           "sense": "min",
           "evaluations": 1000,
           "budget": 1000,
-          "elapsed_seconds": 0.009071323999933156,
+          "elapsed_seconds": 0.006332667000606307,
           "history": [
             {
               "evaluations": 1,
@@ -1923,13 +2365,45 @@
           "optimal": false,
           "stop_reason": "budget",
           "parameters": {
+            "initialization": "nearest",
             "temperature": 15.497442694756824,
             "cooling_end": 0.001,
+            "acceptance": "metropolis",
+            "cooling": "geometric",
             "seed": 1
           },
           "work_units": 0,
+          "full_evaluations": 1000,
+          "delta_checks": 0,
+          "history_seconds": [
+            9.133400089922361e-05,
+            9.895900075207464e-05,
+            0.0002733750006882474,
+            0.0003170420004607877,
+            0.0011805840003944468,
+            0.0019271250002930174,
+            0.00267287499991653,
+            0.0029654999998456333,
+            0.0048206249994109385,
+            0.0048585839995212154,
+            0.0052156670008116635,
+            0.005470292000609334,
+            0.006030500000633765,
+            0.006332459000987001
+          ],
+          "diagnostics": {
+            "proposals": 999,
+            "self_proposals": 0,
+            "accepted": 24,
+            "worsening_accepted": 6
+          },
+          "method": "simulated_annealing",
           "seed": 1,
-          "reference_gap_percent": 38.9778290058852
+          "status": "feasible",
+          "reference_gap_percent": 38.9778290058852,
+          "target_hit": false,
+          "target_evaluation": null,
+          "target_seconds": null
         },
         {
           "algorithm": "simulated_annealing",
@@ -1979,7 +2453,7 @@
           "sense": "min",
           "evaluations": 1000,
           "budget": 1000,
-          "elapsed_seconds": 0.009560494999959701,
+          "elapsed_seconds": 0.006250333000934916,
           "history": [
             {
               "evaluations": 1,
@@ -2029,13 +2503,42 @@
           "optimal": false,
           "stop_reason": "budget",
           "parameters": {
+            "initialization": "nearest",
             "temperature": 15.497442694756824,
             "cooling_end": 0.001,
+            "acceptance": "metropolis",
+            "cooling": "geometric",
             "seed": 2
           },
           "work_units": 0,
+          "full_evaluations": 1000,
+          "delta_checks": 0,
+          "history_seconds": [
+            9.47499993344536e-05,
+            0.0020037079993926454,
+            0.002349292000872083,
+            0.0031807079994905507,
+            0.0033227500007342314,
+            0.003396957999939332,
+            0.0038873749999766005,
+            0.0048491249999642605,
+            0.004959500000040862,
+            0.005271874999380088,
+            0.006250166999961948
+          ],
+          "diagnostics": {
+            "proposals": 999,
+            "self_proposals": 0,
+            "accepted": 28,
+            "worsening_accepted": 8
+          },
+          "method": "simulated_annealing",
           "seed": 2,
-          "reference_gap_percent": 36.683135868519855
+          "status": "feasible",
+          "reference_gap_percent": 36.683135868519855,
+          "target_hit": false,
+          "target_evaluation": null,
+          "target_seconds": null
         }
       ],
       "summary": [
@@ -2043,42 +2546,51 @@
           "algorithm": "nearest_neighbor",
           "runs": 1,
           "best": 662.1236268222979,
+          "target_hits": 0,
+          "success_rate": 0.0,
+          "median_hit_seconds": null,
           "mean": 662.1236268222979,
           "median": 662.1236268222979,
           "stdev": 0.0,
           "mean_gap_percent": 53.11885860551638,
-          "median_seconds": 0.00010161499994865153,
+          "median_seconds": 8.270800026366487e-05,
           "median_evaluations": 1
         },
         {
           "algorithm": "two_opt",
           "runs": 1,
           "best": 583.640326306218,
+          "target_hits": 0,
+          "success_rate": 0.0,
+          "median_hit_seconds": null,
           "mean": 583.640326306218,
           "median": 583.640326306218,
           "stdev": 0.0,
           "mean_gap_percent": 34.969267037111116,
-          "median_seconds": 0.0071109779999005696,
+          "median_seconds": 0.004901166001218371,
           "median_evaluations": 1000
         },
         {
           "algorithm": "simulated_annealing",
           "runs": 3,
           "best": 591.0515169125537,
+          "target_hits": 0,
+          "success_rate": 0.0,
+          "median_hit_seconds": null,
           "mean": 607.5981395565499,
           "median": 600.9743347574213,
           "stdev": 20.67044047470783,
           "mean_gap_percent": 40.509611575457384,
-          "median_seconds": 0.009560494999959701,
+          "median_seconds": 0.006290166998951463,
           "median_evaluations": 1000
         }
       ],
       "metadata": {
-        "package_version": "0.1.0",
-        "python": "3.12.14",
-        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
-        "budget_unit": "complete feasible-solution objective evaluations",
-        "note": "Exact reference computed separately. Construction/repair overhead is timed, not counted as objective evaluations. Deterministic baselines run once. Timings vary by machine."
+        "package_version": "0.2.0",
+        "python": "3.12.16",
+        "platform": "macOS-13.4-arm64-arm-64bit",
+        "budget_unit": "candidate scores including initialization",
+        "note": "Full objective calls and edge-delta checks are separate counters. Solver setup is timed. References and export validation run outside search budgets."
       }
     }
   ]

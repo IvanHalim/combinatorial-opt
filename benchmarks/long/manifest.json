@@ -1,0 +1,52 @@
+{
+  "configuration": {
+    "name": "long",
+    "budget": 4000,
+    "instance_seeds": [
+      101,
+      203,
+      307,
+      409,
+      503,
+      607
+    ],
+    "solver_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "tsp_sizes": [
+      14,
+      72
+    ],
+    "knapsack_sizes": [
+      48,
+      100
+    ],
+    "capacity_fractions": [
+      0.18,
+      0.5
+    ],
+    "jobshop_sizes": [
+      [
+        6,
+        5
+      ],
+      [
+        12,
+        8
+      ]
+    ],
+    "reference_budget": 12000
+  },
+  "cases": 97,
+  "runs": 2735,
+  "candidate_scores": 10260761,
+  "solver_seconds": 212.11282108806154,
+  "elapsed_seconds": 218.22414504100016,
+  "python": "3.12.16",
+  "platform": "macOS-13.4-arm64-arm-64bit",
+  "peak_process_mib": 92.4
+}

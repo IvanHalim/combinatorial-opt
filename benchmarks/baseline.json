@@ -1,0 +1,16 @@
+{
+  "commit": "6d739a4",
+  "python": "3.12.16",
+  "platform": "macOS 13.4 arm64",
+  "tests": {"passed": 100, "pytest_seconds": 4.78},
+  "notebook": {"project_code_cells": 43, "standalone_code_cells": 43, "markdown_cells": 21, "svg_outputs": 2},
+  "replay": {"original_runs": 150, "scaling_runs": 20, "different_solutions": 0, "different_objectives": 0, "different_histories": 0},
+  "profile": {
+    "instance_seed": 31, "solver_seed": 3, "candidate_cap": 6000,
+    "workloads": [
+      {"kind":"tsp","size":70,"solver":"two_opt","profile_seconds":0.130,"objective_cumulative_seconds":0.117,"objective":784.1227080885},
+      {"kind":"knapsack","size":80,"solver":"simulated_annealing","profile_seconds":0.353,"repair_cumulative_seconds":0.132,"objective":2739},
+      {"kind":"jobshop","size":10,"solver":"simulated_annealing","profile_seconds":0.283,"decode_cumulative_seconds":0.215,"objective":74}
+    ]
+  }
+}

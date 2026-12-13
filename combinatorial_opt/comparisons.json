@@ -1,0 +1,54 @@
+{
+  "tsp": {
+    "variants": {
+      "nearest_neighbor": ["nearest_neighbor", {}],
+      "random_search": ["random_search", {}],
+      "two_opt": ["two_opt", {}],
+      "two_opt_delta": ["two_opt", {"scoring": "delta"}],
+      "simulated_annealing": ["simulated_annealing", {}],
+      "sa_random_start": ["simulated_annealing", {"initialization": "random"}],
+      "sa_descent": ["simulated_annealing", {"acceptance": "descent"}],
+      "sa_linear": ["simulated_annealing", {"cooling": "linear"}],
+      "ga_12": ["genetic_algorithm", {"population": 12}],
+      "ga_40": ["genetic_algorithm", {"population": 40}]
+    },
+    "pairs": [
+      ["initialization", "simulated_annealing", "sa_random_start"],
+      ["acceptance", "simulated_annealing", "sa_descent"],
+      ["cooling", "simulated_annealing", "sa_linear"],
+      ["population", "ga_12", "ga_40"],
+      ["scoring", "two_opt", "two_opt_delta"]
+    ]
+  },
+  "knapsack": {
+    "variants": {
+      "greedy": ["greedy", {}],
+      "random_search": ["random_search", {}],
+      "simulated_annealing": ["simulated_annealing", {}],
+      "sa_random_drop": ["simulated_annealing", {"repair_rule": "random"}],
+      "sa_exchange": ["simulated_annealing", {"neighborhood": "feasible", "repair_rule": "none"}],
+      "exchange_descent": ["simulated_annealing", {"neighborhood": "feasible", "repair_rule": "none", "acceptance": "descent"}]
+    },
+    "pairs": [
+      ["repair", "simulated_annealing", "sa_random_drop"],
+      ["feasible moves vs repaired flips", "simulated_annealing", "sa_exchange"],
+      ["acceptance on feasible moves", "sa_exchange", "exchange_descent"]
+    ]
+  },
+  "jobshop": {
+    "variants": {
+      "job_order": ["job_order", {}],
+      "shortest_processing_time": ["shortest_processing_time", {}],
+      "spt_insertion": ["shortest_processing_time", {"decoder": "insertion"}],
+      "random_search": ["random_search", {}],
+      "simulated_annealing": ["simulated_annealing", {}],
+      "sa_insertion": ["simulated_annealing", {"decoder": "insertion"}],
+      "sa_critical": ["simulated_annealing", {"decoder": "insertion", "neighborhood": "critical"}]
+    },
+    "pairs": [
+      ["decoder on SPT", "shortest_processing_time", "spt_insertion"],
+      ["decoder on annealing", "simulated_annealing", "sa_insertion"],
+      ["critical moves", "sa_insertion", "sa_critical"]
+    ]
+  }
+}

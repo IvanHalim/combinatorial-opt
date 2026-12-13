@@ -1,24 +1,19 @@
-# Validation record — v0.1
+# Validation record
 
-Validated on 1 December 2026 in Python 3.12.14 on Linux. Machine-readable evidence is in `benchmarks/`.
+Measured on 6 December 2026 with Python 3.12.16 on macOS 13.4, arm64. The report contains the commands, seed design, resource measurements and limitations. [Improvement report](IMPROVEMENT_REPORT.md)
 
-| Check | Observed result |
+| Check | Observed outcome |
 | --- | --- |
-| Test suite | 100 passed; zero failures/errors |
-| Exact TSP | Held–Karp compared against independent enumeration on 2–8 cities across two seeds |
-| Exact knapsack | DP compared against enumeration on six generated instances; greedy counterexample verified |
-| Search contracts | Every method checked for feasibility, actual evaluation count, monotone incumbent history and reproducibility |
-| Edge cases | Coincident cities, two-city tours, zero/unused capacity, one-operation jobs, repeated machines, malformed inputs |
-| Job-shop constraints | Job precedence, machine exclusivity and duration checked across all sequences of a small instance; independent enumeration reaches makespan 11 |
-| Notebook | All 43 code cells pass in project and standalone fresh IPython processes; 21 markdown cells and two saved SVG charts |
-| Notebook outputs | Schema validation and embedded dashboard JSON round-trip pass; zero live network calls; default server flag false |
-| Browser | Static and local modes pass; all problem views, algorithm/seed choices, download, computation and error handling exercised |
-| Mobile and input rendering | 390px layout has no page overflow; hostile source label remains text; no JavaScript errors or external requests |
-| Installable wheel | Imported in isolation, packaged HTML template found, three-case CLI demo and JSON/CSV/HTML exports succeed |
-| Recorded experiments | 150 heuristic/search runs across nine instances at 2,000 evaluations; separate 8/12/20/40-city sweep at 1,000 evaluations |
+| Baseline checkout at `6d739a4` | 100 tests passed. Both fresh notebook modes executed 43 code cells. All 150 original and 20 scaling runs reproduced their instance, solution, objective and incumbent history. |
+| Updated full suite | 155 passed with OR-Tools installed. In a separate interpreter without OR-Tools, 151 passed and the four optional integration cases skipped. |
+| Exact algorithms | Held–Karp and knapsack DP match independent enumeration. Every sequence on three tiny job shops was decoded both ways. Each decoder's best makespan and CP-SAT's optimum match an independent machine-order enumeration with cycle detection and longest paths. |
+| Search accounting | Full and screened 2-opt agree on solutions, stop reasons and histories. Tests cover wraparound, the entire tour, duplicates, half-up rounding, typed budgets, subnormal temperatures, acceptance, selection, pheromone, tabu aspiration, repair and setup timing. |
+| Independent scheduling reference | FT06 optimum and bound both 55. A timed 12 × 8 run supplied a feasible incumbent of 151 and lower bound 130. A short-limit FT06 solve returned UNKNOWN, no incumbent, and an analytical reference bound of 47. |
+| Notebook | 49 code cells and 25 explanation cells. All four runs passed across project/standalone and IPython/real ipykernel. Four SVGs in saved outputs, 180 package/inline run comparisons, verified JSON round-trip and zero observed socket connects in the two in-process executions. |
+| Benchmark evidence | Replayed the anchors, scaling sweep, 49-case fast design and 97-case long design. Checked every stored heuristic solution, first-hit event, budget and history. All 2,735 long-study runs reproduced their untimed records. |
+| Browser | Headless installed Chrome passed static, local and distributed-HTML checks, including computed variants, saved-case switching, FT06, downloads and the 390-pixel viewport. Zero observed page errors or external HTTP requests. |
+| Packaging | Built the source distribution, built a wheel from it, installed the wheel without dependencies in a new environment, and exercised its CLI, bundled data/template and loopback API from outside the source tree. |
 
-The full test suite produced one environment warning from an unrelated preinstalled pytest plugin about a future pytest alias removal. No project test failed.
+The standalone interpreter was checked for package absence before execution. The project environment had an editable installation. Timing depends on hardware and concurrent activity. Windows, Linux and hosted CI were outside this local validation run.
 
-The notebook was executed through IPython; Jupyter server/kernel transport was not tested. A CI workflow for Python 3.10/3.12 on Windows/Linux is included but has not been run in the user's GitHub account. Windows execution was not tested locally. The optional browser validator requires Playwright and Chromium.
-
-Exact references are outside heuristic budgets. Scheduling uses a lower bound rather than a proven optimum. These synthetic, small-instance timings are educational measurements, not production performance claims or a general ranking of algorithms.
+[Baseline measurements](benchmarks/baseline.json) · [Full tests](benchmarks/test_validation.json) · [Notebook](benchmarks/notebook_validation.json) · [Browser](benchmarks/browser_validation.json) · [Wheel](benchmarks/package_validation.json) · [CP-SAT statuses](benchmarks/reference_checks.json)

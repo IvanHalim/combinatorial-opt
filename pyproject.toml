@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "combinatorial-opt"
-version = "0.1.0"
+version = "0.2.0"
 description = "A reproducible, build-along laboratory for discrete optimization"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,8 +13,9 @@ license = "MIT"
 
 [project.optional-dependencies]
 learn = ["jupyterlab>=4,<5", "matplotlib>=3.7,<4", "nbformat>=5,<6"]
-dev = ["pytest>=8,<10", "build>=1,<2"]
+dev = ["pytest>=8,<10", "build>=1,<2", "setuptools>=77", "wheel>=0.45"]
 browser = ["playwright>=1.49,<2"]
+reference = ["ortools>=9.10,<10"]
 
 [project.scripts]
 combinatorial-opt = "combinatorial_opt.__main__:main"
@@ -23,7 +24,7 @@ combinatorial-opt = "combinatorial_opt.__main__:main"
 include = ["combinatorial_opt*"]
 
 [tool.setuptools.package-data]
-combinatorial_opt = ["web/*.html"]
+combinatorial_opt = ["web/*.html", "comparisons.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
