@@ -1,7 +1,25 @@
 {
   "status": "passed",
-  "isolated_wheel_import": true,
-  "packaged_viewer": true,
-  "cli_demo_and_exports": true,
-  "core_runtime_dependencies": []
+  "python": "3.12.16",
+  "build": "1.6.1",
+  "wheel": "combinatorial_opt-0.2.0-py3-none-any.whl",
+  "wheel_from_sdist": true,
+  "clean_runtime_dependencies": [],
+  "packaged_assets": [
+    "web/index.html",
+    "comparisons.json"
+  ],
+  "cli": [
+    "demo",
+    "benchmark TSPLIB",
+    "benchmark structured + parameters",
+    "benchmark public JSON",
+    "report",
+    "serve"
+  ],
+  "http": [
+    "GET /",
+    "GET /api/health",
+    "POST /api/run controlled"
+  ]
 }

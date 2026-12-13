@@ -1,4 +1,5 @@
 import csv
+import gzip
 import json
 import re
 import subprocess
@@ -9,7 +10,7 @@ from urllib.error import HTTPError
 import pytest
 from combinatorial_opt.experiment import run_experiment
 from combinatorial_opt.problems import TSP, demo_problem
-from combinatorial_opt.io import save_bundle, export_csv, load_instance
+from combinatorial_opt.io import save_bundle, export_csv, load_instance, load_bundle
 from combinatorial_opt.report import render_dashboard
 from combinatorial_opt.server import make_server
 
@@ -77,3 +78,17 @@ def test_cli_custom_instance(tmp_path):
     assert result.returncode==0,result.stderr
     assert all((out/name).is_file() for name in ['results.json','runs.csv','dashboard.html'])
     assert len(json.loads((out/'results.json').read_text())['cases'])==1
+
+
+def test_cli_renders_compressed_bundles_and_rejects_empty_cases(tmp_path):
+    case = run_experiment(demo_problem('knapsack', 5), 10, [0])
+    saved = tmp_path/'study.json.gz'
+    with gzip.open(saved, 'wt', encoding='utf-8') as f:
+        json.dump(dict(schema_version=2,cases=[case]), f)
+    page = tmp_path/'index.html'
+    subprocess.run([sys.executable,'-m','combinatorial_opt','report',str(saved),'--out',str(page)],check=True)
+    assert case['instance_sha256'] in page.read_text()
+    with gzip.open(saved, 'wt', encoding='utf-8') as f:
+        json.dump(dict(cases=[]), f)
+    with pytest.raises(ValueError,match="nonempty"):
+        load_bundle(saved)

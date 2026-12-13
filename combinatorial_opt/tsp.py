@@ -35,15 +35,38 @@ def random_search(problem, budget=2000, seed=0):
     return search.finish()
 
 
-def two_opt(problem, budget=2000, seed=0):
-    search = Search(problem, "two_opt", budget, seed)
+def reversal_delta(distances, tour, i, j):
+    """Cost change for an inclusive reversal in a symmetric closed tour."""
+    if i == j or (i == 0 and j == len(tour)-1):
+        return 0.0
+    a, b, c, d = tour[i-1], tour[i], tour[j], tour[(j+1) % len(tour)]
+    return (distances[a][c] + distances[b][d]) - (distances[a][b] + distances[c][d])
+
+
+def two_opt(problem, budget=2000, seed=0, scoring="full", time_limit_seconds=None):
+    search = Search(problem, "two_opt", budget, seed, dict(scoring=scoring, time_limit_seconds=time_limit_seconds))
+    if scoring not in ("full", "delta"):
+        raise ValueError("scoring must be full or delta")
+    if time_limit_seconds is not None and (not math.isfinite(time_limit_seconds) or time_limit_seconds <= 0):
+        raise ValueError("time_limit_seconds must be finite and positive")
+    deadline = search.started + time_limit_seconds if time_limit_seconds is not None else None
     tour = nearest_tour(problem)
     value = search.evaluate(tour)
     while search.remaining:
         improved = False
+        # Near floating-point ties, reproduce the full scorer's ordering.
+        roundoff = 8 * len(tour) * math.ulp(max(value, 1.0))
         for i, j in combinations(range(1, len(tour)), 2):
             if not search.remaining:
                 return search.finish()
+            if deadline is not None and time.perf_counter() >= deadline:
+                return search.finish("time_limit")
+            if scoring == "delta":
+                change = reversal_delta(problem.distances, tour, i, j)
+                search.delta_checks += 1
+                if change > roundoff or (problem.metric == "EUC_2D" and change >= 0):
+                    search.evaluations += 1
+                    continue
             candidate = tour[:i] + list(reversed(tour[i:j+1])) + tour[j+1:]
             new_value = search.evaluate(candidate)
             if new_value < value-1e-12:
@@ -54,10 +77,19 @@ def two_opt(problem, budget=2000, seed=0):
     return search.finish()
 
 
-def simulated_annealing(problem, budget=2000, seed=0, temperature=None, cooling_end=0.001):
+def simulated_annealing(problem, budget=2000, seed=0, temperature=None, cooling_end=0.001,
+                        initialization="nearest", acceptance="metropolis", cooling="geometric"):
     # Scale temperature by distance, not by an arbitrary fixed unit.
+    started = time.perf_counter()
+    if initialization not in ("nearest", "random"):
+        raise ValueError("initialization must be nearest or random")
+    def initial(rng):
+        if initialization == "nearest":
+            return nearest_tour(problem)
+        return [0] + rng.sample(range(1, len(problem.points)), len(problem.points)-1)
     temperature = max(1e-6, sum(map(sum, problem.distances))/(len(problem.points)**2)*0.3) if temperature is None else temperature
-    return anneal(problem, nearest_tour(problem), reverse_segment, budget, seed, temperature, cooling_end)
+    return anneal(problem, initial, reverse_segment, budget, seed, temperature, cooling_end,
+                  parameters=dict(initialization=initialization), acceptance=acceptance, cooling=cooling, started=started)
 
 
 def order_crossover(a, b, rng):

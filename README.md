@@ -1,179 +1,127 @@
-# combinatorial-opt
+# Combinatorial optimization lab
 
-Implementation and benchmarking of exact, heuristic, and metaheuristic algorithms for combinatorial optimization.
+Build a solver, verify its solution, then measure what changes when you alter one search decision. This lab covers symmetric traveling salesperson, 0/1 knapsack and non-preemptive job-shop scheduling. The models, exact DPs, search algorithms, experiment runner, CLI and local server use the Python standard library.
 
-A learning project you can build step by step: define a valid solution, implement a solver, measure its behavior, then explore results in a local application. Core algorithms, CLI, and server use only Python's standard library. No API key or external service is required.
-
-Start with **[Build_Combinatorial_Opt_Step_by_Step.ipynb](Build_Combinatorial_Opt_Step_by_Step.ipynb)**: 43 executable cells and 21 explanation sections, with actual algorithm definitions inline, prediction exercises, charts, exports, and the application source. It also runs independently of the package.
-
-Open **[Combinatorial_Opt_Demo.html](Combinatorial_Opt_Demo.html)** for an immediate interactive view of the recorded benchmarks. It is an offline results viewer; start the Python app to compute new experiments.
-
-## Implemented in v0.1
-
-| Problem | Exact reference | Baselines and search algorithms |
-| --- | --- | --- |
-| Symmetric Euclidean TSP | Held–Karp, up to 16 cities | Nearest neighbor, random search, 2-opt, simulated annealing, genetic algorithm, ant colony, tabu search |
-| 0/1 knapsack | Integer-capacity dynamic programming | Value/weight greedy, random search with repair, simulated annealing with repair |
-| Non-preemptive job-shop scheduling | Job/machine-load lower bound, **not an exact solver** | Job-order dispatch, shortest-processing-time priority, random operation sequence, simulated annealing |
-
-The dashboard shows routes, item selections, machine schedules, convergence, seed variability, evaluation counts and runtimes. Every experiment retains the instance, SHA-256 fingerprint, algorithm parameters, seeds, solutions, history and reference type. Custom instances use JSON; TSP also accepts a deliberately limited TSPLIB `EUC_2D` format.
+- **Learn by running the notebook.** Its 49 code cells contain the implementations inline, including reconstruction, move diagrams, machine timelines, worked exercises and the dashboard source. It runs independently of the installed package. [Step-by-step notebook](Build_Combinatorial_Opt_Step_by_Step.ipynb)
+- **Explore the evidence offline.** Open the HTML file directly. It contains the 49 fast-study cases and nine original cases. Select a method and seed to inspect the solution, work counters, trajectory and target outcome. The paired table compares independent instances of the selected structure and size. [Interactive dashboard](Combinatorial_Opt_Demo.html)
+- **Read the results.** On FT06, gap insertion reduced the makespan of fixed shortest-processing-time priorities from 109 to 83. The certified optimum is 55. More expensive critical guidance helped some short searches, and both insertion variants reached 55 on every longer run. [Improvement report](IMPROVEMENT_REPORT.md)
 
 ## Run locally
 
-Requires Python 3.10 or newer. Extract the ZIP, open a terminal in `combinatorial-opt`, then create a virtual environment:
+Use Python 3.10 or later. From the extracted project directory, create a virtual environment and activate it.
 
-```bash
+```sh
 python -m venv .venv
-```
-
-Activate it using the command for your shell:
-
-```bash
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
-
 # macOS / Linux
 source .venv/bin/activate
+# Windows PowerShell
+# .venv\Scripts\Activate.ps1
+python -m pip install -e .
+python -m combinatorial_opt serve --results benchmarks/study/results.json
 ```
 
-Install and start:
+Open `http://127.0.0.1:8767`. The saved-case selector browses measurements already in memory. The **New experiment** form generates another instance and runs the original methods or controlled variants. Download the resulting JSON to keep it after reload. The loopback server accepts up to five seeds, 5,000 candidate scores per run, 40 cities, 100 items or 12 jobs. Choose another port with `--port`, and stop the server with Ctrl+C.
 
-```bash
+For the notebook, install the learning dependencies, open it, and select **Restart Kernel and Run All**. Each execution writes a new directory under `notebook_output/combinatorial_opt/`. Its optional server is off by default.
+
+```sh
 python -m pip install -e ".[learn,dev]"
-python -m combinatorial_opt serve
-```
-
-Open **http://127.0.0.1:8767**. Choose a problem, size, instance seed, evaluation budget and number of solver seeds. Click **Run comparison**. Select algorithm rows and seed controls to inspect solutions. Use **Download experiment JSON** to preserve a new run; browser-added results are not retained after reloading the page.
-
-For the walkthrough, use another activated terminal:
-
-```bash
 python -m jupyterlab Build_Combinatorial_Opt_Step_by_Step.ipynb
 ```
 
-Choose the virtual environment's Python kernel, then **Restart Kernel and Run All**. The notebook writes a new directory under `notebook_output/combinatorial_opt/` each run. Its optional server flag defaults to false, so it completes without leaving background services running. Open its exported HTML in a browser if your notebook frontend does not display the embedded iframe.
+## Models and solvers
 
-If you only want the CLI/app, `python -m pip install -e .` installs no runtime dependencies. Use `serve --port 8768` if 8767 is occupied. Stop the server with Ctrl+C. This is a loopback-only educational server, not a production web deployment.
+| Problem | Reference | Search methods and assumptions |
+| --- | --- | --- |
+| Symmetric closed TSP | Held–Karp through 16 cities, MST lower bound above that | Nearest neighbor, independent tours, first-improvement 2-opt, reversal annealing, tournament GA with one elite, Ant System, sampled-swap tabu with aspiration. City 0 anchors rotations. Full and edge-screened 2-opt share a move order. |
+| 0/1 knapsack | Integer-capacity DP through two million item/capacity cells, fractional upper bound above that | Density greedy, repaired random selections and annealing. Compare density and random removal under identical bit flips, or use feasible add/remove/exchange moves. All candidates scored are feasible. |
+| Job shop | Maximum job/machine load lower bound, optional interval CP-SAT model, recorded FT06 certificate | Job-order and shortest-next-operation dispatch, random multiset permutations, swap annealing and critical-path guidance. Choose append or earliest-gap insertion. Every exported schedule is independently checked. |
 
-## CLI experiments
+JSON accepts 2–200 finite 2D TSP points, 1–500 positive-integer-weight knapsack items with nonnegative integer values and capacity, or 1–50 jobs with up to 20 ordered operations per job. Machine IDs are zero-based. There are no setups, release dates, preemptions or alternative machines. See the small instances for concrete inputs. [Examples](examples)
 
-Generate three quick demo experiments and all outputs:
+The TSPLIB reader supports symmetric `TYPE: TSP`, `EDGE_WEIGHT_TYPE: EUC_2D`, one coordinate section and node IDs 1 through DIMENSION. It sorts by ID and rounds **each edge** with `floor(distance + 0.5)` before summing the closed tour. Unsupported sections, fixed edges, explicit matrices, GEO, ATT and directed instances raise errors. The distributed square is synthetic. FT06 supplies a public scheduling benchmark with a checksum-verified acquisition script, license and reference witness. [FT06 provenance](examples/public/README.md)
 
-```bash
+## CLI and Python
+
+```sh
 python -m combinatorial_opt demo --budget 1000 --out outputs/demo
-python -m combinatorial_opt serve --results outputs/demo/results.json
-```
-
-Compare methods over multiple problem instances and solver seeds:
-
-```bash
-python -m combinatorial_opt benchmark --problem tsp --size 12 --instance-seeds 7,11,19 --seeds 0,1,2,3,4 --budget 2000 --out outputs/tsp
-python -m combinatorial_opt benchmark --problem knapsack --size 24 --out outputs/knapsack
-python -m combinatorial_opt benchmark --problem jobshop --size 6 --out outputs/scheduling
-```
-
-Use a custom instance and a subset of algorithms:
-
-```bash
-python -m combinatorial_opt benchmark --instance examples/tsp_square.json --algorithms nearest_neighbor,two_opt,simulated_annealing --seeds 0,1,2 --budget 500 --out outputs/custom
 python -m combinatorial_opt benchmark --instance examples/synthetic_euc2d.tsp --budget 500 --out outputs/tsplib
-python -m combinatorial_opt report outputs/custom/results.json --out outputs/custom_report.html
+python -m combinatorial_opt benchmark --problem tsp --structure clustered --size 44 --instance-seeds 101,203 --seeds 0,1,2 --algorithms two_opt --parameters '{"two_opt":{"scoring":"delta"}}' --out outputs/clustered
+python -m combinatorial_opt benchmark --problem knapsack --structure correlated --capacity-fraction .18 --size 64 --budget 500 --out outputs/packing
+python -m combinatorial_opt report outputs/packing/results.json --out outputs/packing.html
 ```
 
-Every benchmark directory contains `results.json`, `runs.csv`, and `dashboard.html`. The Python API supports parameter studies without shell-quoting complications:
+Each benchmark exports `results.json`, `runs.csv` and `dashboard.html`. The API avoids shell quoting and lets several configurations of the same method appear side by side.
 
 ```python
-from combinatorial_opt.problems import demo_problem
 from combinatorial_opt.experiment import run_experiment
+from combinatorial_opt.instances import structured_problem
 
-problem = demo_problem("tsp", size=12, seed=7)
-case = run_experiment(
-    problem, budget=2000, seeds=[0, 1, 2, 3, 4],
-    algorithms=["two_opt", "simulated_annealing", "genetic_algorithm"],
-    parameters={
-        "simulated_annealing": {"temperature": 20.0, "cooling_end": 0.001},
-        "genetic_algorithm": {"population": 40, "mutation_rate": 0.25},
-    },
-)
+p = structured_problem("jobshop", 9, 101, "balanced", machines=6)
+case = run_experiment(p, budget=500, seeds=[0, 1, 2], variants={
+    "append": ("simulated_annealing", {"decoder": "append"}),
+    "insert": ("simulated_annealing", {"decoder": "insertion"}),
+    "critical": ("simulated_annealing", {"decoder": "insertion", "neighborhood": "critical"}),
+})
 print(case["summary"])
 ```
 
-CLI `--parameters` accepts the same mapping as a JSON string; quoting depends on your shell. Unknown algorithm names and parameters fail explicitly.
+To compute an independent scheduling reference, install the optional extra. CP-SAT uses one worker. The recorded FT06 study already runs offline without this dependency.
 
-## How to read the comparison
+```sh
+python -m pip install -e ".[reference]"
+python -m combinatorial_opt benchmark --instance examples/public/ft06.json --cp-sat-seconds 5 --target 55 --out outputs/ft06
+```
 
-- **Evaluation budget:** complete feasible-solution objective evaluations, including initialization. Every scored tabu candidate counts. Reused elite scores do not. Repair, construction, sorting, and distance queries consume runtime but are not full objective evaluations. Equal budgets therefore do not imply equal CPU work.
-- **Initialization:** guided TSP methods start with the same nearest-neighbor incumbent; GA adds random tours and ACO constructs new tours. Random search uses independent random permutations. Knapsack annealing starts with greedy; scheduling annealing starts with its SPT priority order.
-- **Early stopping:** constructive baselines finish after one evaluation; 2-opt stops when its full neighborhood is exhausted. The curves stop at work actually used, not the budget cap.
-- **References:** TSP uses Held–Karp through 16 cities and an MST lower bound above that. Knapsack uses DP up to two million cells, then a fractional upper bound. Scheduling uses a load lower bound. The UI and exports distinguish exact optima from bounds.
-- **Gaps:** a gap to a bound is not a known gap to the optimum. A zero-valued reference makes nonzero percentage gaps undefined. Floating-point comparisons have finite precision.
-- **Randomness:** separate instance and solver seeds. Deterministic baselines run once; stochastic rows summarize independent solver seeds with mean, median, sample SD and best. A one-run SD of zero is a display convention, not a claim of certainty.
-- **Runtime:** measured with `perf_counter` around each solver, including its setup. Exact-reference computation is separately timed. Hardware, Python version, order and system load affect runtimes; these are not isolated microbenchmarks.
-- **No universal winner:** compare several instances and sizes. Keep tuning and evaluation instances separate. Do not aggregate raw distances, values and makespans into one meaningful-looking score.
+`OPTIMAL` supplies a proven optimum. With `FEASIBLE`, the reference stores the incumbent schedule separately from its certified lower bound. With `UNKNOWN`, the incumbent fields are null and the analytical load bound remains available. The reference records the time limit, actual solve time and solver version. [CP-SAT status definitions](https://developers.google.com/optimization/cp/cp_solver)
 
-## Instance formats
+## Reproduce the experiments
 
-See the three JSON examples. Indices are zero-based. Names are labels only.
+```sh
+python tools/run_study.py --config configs/fast.json --out outputs/fast
+python tools/verify_replay.py benchmarks/study/results.json outputs/fast/results.json
+python tools/run_benchmarks.py --out outputs/anchors --study outputs/fast/results.json --dashboard outputs/lab.html
+python tools/run_study.py --config configs/long.json --out outputs/long --compact
+python tools/verify_replay.py benchmarks/long/results.json.gz outputs/long/results.json.gz
+python -m combinatorial_opt report benchmarks/long/results.json.gz --out outputs/long.html
+python tools/profile_search.py --out outputs/efficiency.json
+```
 
-| Kind | Required data | Supported assumptions |
-| --- | --- | --- |
-| `tsp` | `points`: x/y pairs | 2–200 points; symmetric closed tour; `metric` is `euclidean` or `EUC_2D` |
-| `knapsack` | `weights`, `values`, `capacity` | 1–500 items; positive integer weights, nonnegative integer values/capacity; take each item at most once |
-| `jobshop` | `jobs`: sequences of `[machine, duration]` | Ordered operations; positive integer durations; non-preemptive; no release dates, setups, alternative machines, or due dates |
+| Serial study | Cases / runs | Cap per run | Resources on the validation host |
+| --- | ---: | ---: | --- |
+| Fast | 49 / 867 | 500 | About 8 s, 66 MiB peak process memory |
+| Long | 97 / 2,735 | 4,000 | About 4 min, under 100 MiB peak process memory |
 
-Generated demos have smaller caps. The web app limits budgets to 5,000 evaluations, at most five seeds, 40 TSP cities, 100 items, or 12 jobs. CLI/custom instances support the model limits. Exact references have their own complexity caps.
+A single CPU process is sufficient. Reserve 256 MiB of RAM and 15 MiB of output space for either study. The notebook, browser and CP-SAT have additional dependencies and resource needs. Configurations fix seeds, sizes, capacity fractions and reference effort. The method pairs live in a single file shared with the live app. [Fast configuration](configs/fast.json) · [Long configuration](configs/long.json) · [Controlled comparisons](combinatorial_opt/comparisons.json)
 
-TSPLIB import supports only `TYPE: TSP` with `EDGE_WEIGHT_TYPE: EUC_2D` and IDs 1..DIMENSION. It sorts coordinates by ID, uses `floor(distance + 0.5)`, and rejects unsupported GEO, ATT, ATSP and explicit-matrix formats. The distributed `.tsp` is synthetic; no third-party benchmark data is redistributed.
+**Read each reference on its own terms.** Small TSP and knapsack cases have exact optima. Generated job shops use load bounds. Larger study tours use the best feasible witness from a separate three-seed search and also record the MST bound. A negative signed gap means a run beat that witness. For certified references a contradiction beyond floating-point tolerance raises an error. With a zero-valued reference, a nonzero percentage gap is undefined.
+
+**Read the work counters together.** Initialization uses one candidate score. Scored tabu alternatives, repaired copies of a parent and infeasible move types that hold the current state all consume a score. Reusing an elite consumes no candidate score. `full_evaluations` counts complete objective calls. In screened 2-opt, `delta_checks` counts every four-edge comparison and promising moves receive full scoring too. These counters overlap. Guidance decodes, repair and construction consume time. References and export verification run separately.
+
+**Read hits together with misses.** A run stops at its actual budget, construction, local optimum, lack of moves or a soft 2-opt deadline. First-hit score and elapsed time are null for misses. The fast study targets the exact optimum, the feasible witness, or 110% of a job-shop load bound. Summaries include all seeds in the success denominator. The paired CSV averages seeds within an instance before comparing variants across matched instances. Each family has its own objective and units.
+
+## Check the project
+
+```sh
+python -m pytest -q
+python tools/build_notebook.py --check
+python tools/validate_notebook.py
+python tools/validate_package.py
+```
+
+For real kernel transport, add `--kernel`. For a physically separate standalone environment, pass `--standalone-python PATH` pointing to an interpreter with IPython, matplotlib, nbformat, nbclient and ipykernel installed and the lab package absent. Regenerate after source changes with `python tools/build_notebook.py`, then save fresh outputs with `python tools/validate_notebook.py --write-outputs`.
+
+For browser validation, install `".[browser]"` and run `python -m playwright install chromium`, followed by `python tools/validate_browser.py`. An installed Chrome executable can be supplied through a JSON file with an `executable_path` field and `--browser-config FILE`. The validator exercises the actual distributed HTML and the loopback app. Build the source ZIP with `python tools/package_project.py --verify-extracted`. [Validation record](VALIDATION.md)
 
 ## Repository map
 
-| File | Responsibility |
+| Path | Contents |
 | --- | --- |
-| `combinatorial_opt/problems.py` | Feasibility contracts, objective functions, job-shop decoder, synthetic instances |
-| `core.py` | Budget accounting, incumbents, result schema, generic annealing |
-| `tsp.py`, `knapsack.py`, `scheduling.py` | Implementations of the algorithms |
-| `experiment.py` | References, labeled gaps, multiple seeds, summaries and provenance |
-| `io.py` | JSON/TSPLIB input and JSON/CSV output |
-| `report.py`, `web/index.html` | Offline dashboard and visualizations |
-| `server.py`, `__main__.py` | Local computation endpoint and CLI |
-| `tests/` | Exhaustive small-instance checks, invariants, reproducibility, API and export tests |
-| `tools/` | Notebook generation/validation, benchmark reproduction, optional browser checks |
-| `benchmarks/` | Measured runs, size sweep, validation evidence |
+| `combinatorial_opt/problems.py`, `instances.py` | Models, decoders, independent schedule verifier and generators |
+| `core.py`, `tsp.py`, `knapsack.py`, `scheduling.py` | Budgets, histories and readable search implementations |
+| `cp_reference.py`, `experiment.py`, `io.py` | Independent reference model, target accounting and interchange |
+| `combinatorial_opt/web/`, `server.py`, `__main__.py` | Offline viewer template, loopback service and CLI |
+| `tools/`, `tests/`, `configs/` | Notebook generation, reproduction, regression tests and experiment designs |
+| `benchmarks/` | Original and structured study runs, trajectories, paired comparisons, efficiency trials and validation records |
 
-## Verify and reproduce
-
-```bash
-python -m pytest -q
-python tools/validate_notebook.py
-python tools/run_benchmarks.py
-```
-
-The recorded benchmark has three instance seeds per problem, five solver seeds per stochastic method, and a 2,000-evaluation cap. `benchmarks/scaling.json` separately varies TSP size at a fixed 1,000-evaluation budget. Exact references are outside those budgets. All demo coordinates/items/jobs are synthetic; measured quality and runtime are not general performance promises.
-
-The notebook validator executes every code cell in fresh IPython processes in both project and standalone directories, validates the notebook schema and exported dashboard data, and optionally writes outputs with `--write-outputs`. It does not test Jupyter server/kernel transport. `tools/build_notebook.py` regenerates the notebook from source and resets outputs; follow it with the validator when changing algorithms.
-
-Optional browser checks:
-
-```bash
-python -m pip install -e ".[browser]"
-python -m playwright install chromium
-python tools/validate_browser.py
-```
-
-These exercise both static and live modes, all three problem views, algorithm/seed selection, JSON downloads, real new computations, error handling, text escaping and a 390px mobile layout. CI is supplied for tests and notebook execution; it has not run on your GitHub account yet.
-
-## Limits and extensions
-
-This release implements three problem families thoroughly enough to learn from and compare. It does not implement CVRP, graph coloring, branch-and-bound, 3-opt, ALNS or an OR-Tools adapter. Those are natural extensions of the broader laboratory proposal.
-
-The job-shop decoder appends work to each machine; it does not fill earlier gaps. SPT is a priority rule over each job's next operation, not a real-time event scheduler. Repair-based knapsack search is biased by the repair rule. The TSP GA uses order crossover and elitism, ACO is a basic Ant System, and tabu uses sampled swaps. These are readable reference implementations, not tuned state-of-the-art solvers.
-
-A useful next step is an optional OR-Tools comparison with explicit `OPTIMAL`/`FEASIBLE` status handling, followed by larger public datasets and wall-clock-budget experiments. Add those deliberately rather than interpreting the current tiny synthetic benchmark as production evidence.
-
-## References
-
-- [OR-Tools traveling salesperson guide](https://developers.google.com/optimization/routing/tsp) — independent routing models and solver usage.
-- [OR-Tools job-shop guide](https://developers.google.com/optimization/scheduling/job_shop) — precedence, exclusivity and makespan modeling.
-- [Gerhard Reinelt, TSPLIB95 format specification](https://www.or.uni-bonn.de/lectures/ws17/co_exercises/programming/tsp/tsp95.pdf) — interchange conventions, including EUC_2D distance rounding.
-
-MIT licensed. These implementations and synthetic examples are provided for learning and experimentation.
+Project code and synthetic examples use the MIT license. The converted public FT06 data carries its upstream attribution and Apache 2.0 license. [Project license](LICENSE) · [Third-party notice](examples/public/README.md)

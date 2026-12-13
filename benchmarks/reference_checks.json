@@ -1,0 +1,47 @@
+[
+  {
+    "instance": "FT06 \u00b7 Fisher\u2013Thompson \u00b7 6 \u00d7 6",
+    "instance_sha256": "936190afa0bf576ebc7a1b27ed78d9e89b6b5fc4cf7e6ff48ae02811ecb36105",
+    "reference_kind": "optimum",
+    "reference_value": 55,
+    "status": "OPTIMAL",
+    "time_limit_seconds": 5.0,
+    "workers": 1,
+    "seed": 0,
+    "version": "9.15.6755",
+    "solver_seconds": 0.006845,
+    "incumbent": 55,
+    "best_bound": 55.0,
+    "elapsed_seconds": 0.009411292001459515
+  },
+  {
+    "instance": "balanced \u00b7 n=12 \u00b7 instance 101 \u00b7 8 machines",
+    "instance_sha256": "23c3764c4237bfb367fbfce19e6930aa8f147d92b1595a585d891cd0ef1449c9",
+    "reference_kind": "lower_bound",
+    "reference_value": 130.0,
+    "status": "FEASIBLE",
+    "time_limit_seconds": 0.02,
+    "workers": 1,
+    "seed": 0,
+    "version": "9.15.6755",
+    "solver_seconds": 0.02018,
+    "incumbent": 151,
+    "best_bound": 130.0,
+    "elapsed_seconds": 0.022488292001071386
+  },
+  {
+    "instance": "FT06 \u00b7 Fisher\u2013Thompson \u00b7 6 \u00d7 6",
+    "instance_sha256": "936190afa0bf576ebc7a1b27ed78d9e89b6b5fc4cf7e6ff48ae02811ecb36105",
+    "reference_kind": "lower_bound",
+    "reference_value": 47.0,
+    "status": "UNKNOWN",
+    "time_limit_seconds": 1e-09,
+    "workers": 1,
+    "seed": 0,
+    "version": "9.15.6755",
+    "solver_seconds": 0.00025600000000000004,
+    "incumbent": null,
+    "best_bound": 0.0,
+    "elapsed_seconds": 0.0014322919996629935
+  }
+]

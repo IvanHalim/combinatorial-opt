@@ -1,8 +1,20 @@
 {
   "status": "passed",
-  "tests": 100,
-  "failures": 0,
+  "command": "python -m pytest -q --junitxml=outputs/pytest.xml",
+  "tests": 155,
   "errors": 0,
-  "seconds": 4.934,
-  "scope": "Small exact solvers versus enumeration; feasibility, budget accounting, RNG isolation, repeatability, import/export, local HTTP and CLI."
+  "failures": 0,
+  "skipped": 0,
+  "seconds": 5.375,
+  "python": "3.12.16",
+  "optional_cp_sat": true,
+  "without_ortools": {
+    "tests": 155,
+    "skipped": 4,
+    "passed": 151,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 4.889
+  },
+  "passed": 155
 }

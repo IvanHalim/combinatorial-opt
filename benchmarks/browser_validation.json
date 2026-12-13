@@ -4,6 +4,9 @@
     "static: all problem views, algorithm/seed selection, convergence, reference labels and JSON download",
     "local: all problem views, algorithm/seed selection, convergence, reference labels and JSON download",
     "local: new experiment computed, invalid parameters explained without breaking app",
+    "local: structured job-shop computation, insertion schedule and critical guidance counters",
+    "distributed HTML: paired independent instances, delta work, signed feasible gap, FT06 certificate, censored run and 36 operations",
+    "v0.1 bundle: recorded tour and work shown, missing target fields marked unrecorded",
     "390px responsive layout without horizontal overflow",
     "source labels rendered as text, script boundary escaped"
   ],

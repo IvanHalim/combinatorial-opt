@@ -2,8 +2,9 @@ import argparse
 import json
 from pathlib import Path
 from .experiment import run_experiment
-from .io import load_instance, save_bundle, export_csv
+from .io import load_instance, load_bundle, save_bundle, export_csv
 from .problems import demo_problem
+from .instances import structured_problem
 from .report import save_dashboard
 from .server import serve
 
@@ -35,6 +36,11 @@ def main(argv=None):
     bench.add_argument("--budget", type=int, default=2000)
     bench.add_argument("--algorithms", help="comma-separated names; default all for the problem")
     bench.add_argument("--parameters", default="{}", help='JSON, e.g. {"simulated_annealing":{"temperature":20}}')
+    bench.add_argument("--structure", help="uniform/clustered, uncorrelated/correlated or balanced/bottleneck")
+    bench.add_argument("--capacity-fraction", type=float)
+    bench.add_argument("--machines", type=int)
+    bench.add_argument("--cp-sat-seconds", type=float, help="optional independent job-shop reference solve")
+    bench.add_argument("--target", type=float, help="first-hit objective threshold; defaults to reference value")
     bench.add_argument("--out", default="outputs/benchmark")
     app = sub.add_parser("serve", help="local app with editable experiments")
     app.add_argument("--results", help="saved results.json; default generate demo")
@@ -48,15 +54,26 @@ def main(argv=None):
             write_outputs(demo_cases(args.budget), args.out)
         elif args.command == "benchmark":
             seeds = [int(s) for s in args.seeds.split(",")]
-            instances = [load_instance(args.instance)] if args.instance else [demo_problem(args.problem, args.size, int(s)) for s in args.instance_seeds.split(",")]
+            if (args.capacity_fraction is not None or args.machines is not None) and not args.structure:
+                raise ValueError("choose a --structure for generator parameters")
+            if args.instance and args.structure:
+                raise ValueError("choose a custom instance or a generated structure")
+            if args.instance:
+                instances = [load_instance(args.instance)]
+            elif args.structure:
+                instances = [structured_problem(args.problem, args.size, int(s), args.structure,
+                             capacity_fraction=args.capacity_fraction, machines=args.machines) for s in args.instance_seeds.split(",")]
+            else:
+                instances = [demo_problem(args.problem, args.size, int(s)) for s in args.instance_seeds.split(",")]
             algorithms = args.algorithms.split(",") if args.algorithms else None
-            cases = [run_experiment(p, args.budget, seeds, algorithms, json.loads(args.parameters)) for p in instances]
+            cases = [run_experiment(p, args.budget, seeds, algorithms, json.loads(args.parameters),
+                                    target=args.target, cp_sat_seconds=args.cp_sat_seconds) for p in instances]
             write_outputs(cases, args.out)
         elif args.command == "serve":
-            cases = json.loads(Path(args.results).read_text())["cases"] if args.results else demo_cases()
+            cases = load_bundle(args.results)["cases"] if args.results else demo_cases()
             serve(cases, args.port)
         else:
-            cases = json.loads(Path(args.results).read_text())["cases"]
+            cases = load_bundle(args.results)["cases"]
             save_dashboard(cases, args.out)
             print(f"Saved {args.out}")
     except (ValueError, TypeError, KeyError, OSError) as exc:

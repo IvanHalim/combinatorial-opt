@@ -110,26 +110,42 @@ class JobShop:
     def tokens(self):
         return [j for j, job in enumerate(self.jobs) for _ in job]
 
-    def decode(self, order):
+    def decode(self, order, decoder="append"):
         # The kth occurrence of job j schedules its kth operation.
         if any(type(j) is not int for j in order) or Counter(order) != Counter(self.tokens):
             raise ValueError("job sequence must preserve each job's operation count")
+        if decoder not in ("append", "insertion"):
+            raise ValueError("decoder must be append or insertion")
         next_op = [0]*len(self.jobs)
         ready = [0]*len(self.jobs)
         machine_ready = {}
+        calendars = {}
         schedule = []
         for j in order:
             k = next_op[j]
             machine, duration = self.jobs[j][k]
-            start = max(ready[j], machine_ready.get(machine, 0))
+            if decoder == "append":
+                start = max(ready[j], machine_ready.get(machine, 0))
+                machine_ready[machine] = start + duration
+            else:
+                # First open machine interval long enough after the job becomes ready.
+                start = ready[j]
+                bookings = calendars.setdefault(machine, [])
+                position = 0
+                for left, right in bookings:
+                    if start + duration <= left:
+                        break
+                    start = max(start, right)
+                    position += 1
+                bookings.insert(position, (start, start+duration))
             end = start + duration
             schedule.append(dict(job=j, operation=k, machine=machine, start=start, end=end))
-            ready[j] = machine_ready[machine] = end
+            ready[j] = end
             next_op[j] += 1
         return schedule
 
-    def evaluate(self, order):
-        return float(max(op["end"] for op in self.decode(order)))
+    def evaluate(self, order, decoder="append"):
+        return float(max(op["end"] for op in self.decode(order, decoder)))
 
     def lower_bound(self):
         loads = {}
@@ -140,6 +156,32 @@ class JobShop:
 
     def to_dict(self):
         return dict(kind=self.kind, name=self.name, jobs=self.jobs)
+
+
+def validate_schedule(problem, schedule):
+    """Verify a schedule without calling a decoder. Return its makespan."""
+    by_task, machines = {}, {}
+    for op in schedule:
+        j, k, m, start, end = (op[key] for key in ("job", "operation", "machine", "start", "end"))
+        if any(type(x) is not int for x in (j, k, m, start, end)):
+            raise ValueError("schedule fields must be integers")
+        if not (0 <= j < len(problem.jobs) and 0 <= k < len(problem.jobs[j])) or (j, k) in by_task:
+            raise ValueError("unknown or repeated operation")
+        if start < 0 or (m, end-start) != problem.jobs[j][k]:
+            raise ValueError("invalid machine, start or duration")
+        by_task[j, k] = (start, end)
+        machines.setdefault(m, []).append((start, end))
+    for j, job in enumerate(problem.jobs):
+        ready = 0
+        for k in range(len(job)):
+            if (j, k) not in by_task or by_task[j, k][0] < ready:
+                raise ValueError("missing operation or job precedence violation")
+            ready = by_task[j, k][1]
+    for intervals in machines.values():
+        intervals.sort()
+        if any(a[1] > b[0] for a, b in zip(intervals, intervals[1:])):
+            raise ValueError("machine overlap")
+    return max(end for _, end in by_task.values())
 
 
 def problem_from_dict(data):

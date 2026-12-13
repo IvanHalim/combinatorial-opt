@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "name": "fast",
+    "budget": 500,
+    "instance_seeds": [
+      101,
+      203,
+      307
+    ],
+    "solver_seeds": [
+      0,
+      1,
+      2
+    ],
+    "tsp_sizes": [
+      14,
+      44
+    ],
+    "knapsack_sizes": [
+      28,
+      64
+    ],
+    "capacity_fractions": [
+      0.18,
+      0.5
+    ],
+    "jobshop_sizes": [
+      [
+        5,
+        4
+      ],
+      [
+        9,
+        6
+      ]
+    ],
+    "reference_budget": 4000
+  },
+  "cases": 49,
+  "runs": 867,
+  "candidate_scores": 392161,
+  "solver_seconds": 6.275437549034905,
+  "elapsed_seconds": 7.692604624999149,
+  "python": "3.12.16",
+  "platform": "macOS-13.4-arm64-arm-64bit",
+  "peak_process_mib": 66.0
+}

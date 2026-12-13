@@ -1,6 +1,8 @@
 """Generate readable inline teaching cells from the tested implementation."""
 import ast
 import json
+import pprint
+import sys
 from pathlib import Path
 import textwrap
 
@@ -38,6 +40,11 @@ def definitions(module, *names):
     transformed = [TeachingNames(module).visit(node) for node in selected]
     code('\n\n'.join(ast.unparse(ast.fix_missing_locations(node)) for node in transformed))
 
+def assigned_value(module, name):
+    tree = ast.parse((PACKAGE/(module+'.py')).read_text())
+    node, = [n for n in tree.body if isinstance(n,ast.Assign) and n.targets[0].id == name]
+    return ast.unparse(TeachingNames(module).visit(node.value))
+
 md('''# Build Combinatorial Opt, step by step
 **From a valid solution to a reproducible optimization experiment.**
 
@@ -55,13 +62,13 @@ from dataclasses import dataclass, field, asdict
 from itertools import combinations, permutations
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import csv, hashlib, io, json, math, platform, random, statistics, sys, threading, time, uuid
+import csv, gzip, hashlib, io, json, math, platform, random, statistics, sys, threading, time, uuid
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from IPython.display import display, SVG, HTML
 
-__version__ = "0.1.0"
+__version__ = PACKAGE_VERSION_LITERAL
 RUN_DIR = Path.cwd() / "notebook_output" / "combinatorial_opt" / ("run_" + uuid.uuid4().hex[:8])
 RUN_DIR.mkdir(parents=True, exist_ok=False)
 
@@ -86,16 +93,29 @@ print("Crossed route:", round(square.evaluate(crossed), 4))
 assert square.evaluate(perimeter) == 4
 # Predict: what breaks if the closing edge is omitted? Why is [0, 1, 1, 3] invalid?''')
 md('''## 3. Count search work consistently
-An evaluation means one complete feasible candidate scored by the problem. Initialization counts. Repair, distance lookups, crossover and sorting take time but do not count as complete objective evaluations. Consequently equal evaluation budgets are **not equal runtime budgets**; we report both.
+The budget charges one candidate score per proposal. The default scorer evaluates the complete feasible solution. The screened 2-opt variant records both edge checks and full calls. Initialization counts. Repair, distance lookups, crossover and sorting take time but do not count as complete objective evaluations. Consequently equal evaluation budgets are **not equal runtime budgets**; we report both.
 
 The incumbent is the best solution found anywhere in the search. The current state can get worse during annealing or tabu search, but the incumbent must never deteriorate. Save improvement events plus the final evaluation count, rather than storing every candidate.''')
 definitions('core','Result','Search','exact_result')
 md('''## 4. Establish simple baselines
 Nearest neighbor repeatedly visits the closest unvisited city, breaking ties by index. It evaluates just one constructed tour. Random search spends its budget on independent tours. 2-opt reverses segments and accepts the first improvement; it restarts its scan after each accepted move.
 
-A 2-opt local optimum only says no tested reversal improves this tour. It does not prove global optimality. The full-tour cost evaluation here favors readability over a faster constant-time edge-delta implementation.''')
+A 2-opt local optimum only says no tested reversal improves this tour. It does not prove global optimality. The default scan scores complete tours. With scoring='delta', four boundary edges screen a rejected symmetric reversal in constant time. Promising moves and close floating-point ties still receive the full check.''')
 definitions('tsp','nearest_tour','nearest_neighbor')
-definitions('tsp','reverse_segment','random_search','two_opt')
+definitions('tsp','reverse_segment','random_search','reversal_delta','two_opt')
+md('''**Worked reversal.** On the crossed unit square, reverse positions 1 and 2. The two internal orientations give the same symmetric distance. Removing the two diagonal edges and adding two unit edges changes the cost by $2-2\\sqrt{2}$. The first accepted move becomes the new incumbent. With city 0 fixed, reversing two adjacent tail positions implements any adjacent transposition, so a sequence of allowed moves can reach every anchored permutation.''')
+code(r'''after = crossed[:1] + list(reversed(crossed[1:3])) + crossed[3:]
+change = reversal_delta(square.distances, crossed, 1, 2)
+assert math.isclose(square.evaluate(after) - square.evaluate(crossed), change)
+fig, axes = plt.subplots(1, 2, figsize=(7, 3))
+for ax, order, title in zip(axes, (crossed, after), ("Proposal before reversal", "Accepted reversal")):
+    for a,b in zip(order, order[1:] + order[:1]):
+        x, y = zip(square.points[a], square.points[b])
+        ax.plot(x, y, "o-", color="#c65946" if (a,b) in [(0,2),(1,3)] else "#4356c9")
+    for i,(x,y) in enumerate(square.points):
+        ax.annotate(str(i), (x,y), xytext=(4,4), textcoords="offset points")
+    ax.set(title=f"{title} · {square.evaluate(order):.3f}", aspect="equal")
+show_figure(fig, "03_reversal.svg")''')
 code(r'''rng = random.Random(7)
 route_problem = TSP(tuple((rng.uniform(0,100), rng.uniform(0,100)) for _ in range(10)), name="Ten-city teaching route")
 nearest = nearest_neighbor(route_problem, budget=600)
@@ -120,6 +140,7 @@ The base case is $D(\\{j\\},j)=d_{0j}$. Close the cycle with $\\min_j D(S,j)+d_{
 
 This exact reference runs **outside heuristic budgets**. Its DP transitions are work units, not complete-tour evaluations; do not compare its evaluation count with search methods.''')
 definitions('tsp','held_karp')
+md('''**Reconstruct one optimum.** In the square, $D(\\{1,2\\},2)=1+1=2$. The minimizing predecessor of city 3 on the path $0,1,2,3$ is city 2, at cost 3. Clearing bits 3, 2, then 1 recovers this path in reverse. The closing edge adds 1. The reverse tour ties, so the exact solver may reconstruct either optimum.''')
 code(r'''exact = held_karp(route_problem)
 print("Proven optimum:", round(exact.objective, 4))
 print("2-opt optimality gap: %.2f%%" % (100*(local.objective-exact.objective)/exact.objective))
@@ -152,10 +173,7 @@ md('''**Tabu search:** sample swap moves, choose the best admissible neighbor ev
 
 This implementation uses a sampled swap neighborhood, unlike the reversal neighborhood of 2-opt and annealing. Algorithm comparisons include these design choices; they do not isolate only the acceptance rule.''')
 definitions('tsp','tabu_search')
-code(r'''TSP_METHODS = dict(nearest_neighbor=nearest_neighbor, random_search=tsp_random_search, two_opt=two_opt,
-                   simulated_annealing=tsp_annealing, genetic_algorithm=genetic_algorithm,
-                   ant_colony=ant_colony, tabu_search=tabu_search)
-for name, solve in TSP_METHODS.items():
+code('TSP_METHODS = '+assigned_value('tsp','ALGORITHMS')+'\n'+r'''for name, solve in TSP_METHODS.items():
     result = solve(route_problem, budget=600, seed=2)
     assert sorted(result.solution) == list(range(len(route_problem.points)))
     assert result.evaluations <= 600
@@ -165,7 +183,7 @@ Select or omit each item to maximize total value while respecting capacity. We s
 
 For stochastic search, repair drops low-density selected items until the solution is feasible. Repair is deterministic and introduces a search bias; all returned candidates are feasible before scoring.''')
 definitions('problems','Knapsack')
-definitions('knapsack','greedy_selection','repair','greedy','random_search')
+definitions('knapsack','greedy_selection','repair','density_order','feasible_move','greedy','random_search')
 md('''The exact DP uses the best value for each prefix of items and each integer capacity. Its recurrence chooses between omitting item $i$ and taking it once. Reading from the previous row prevents accidentally turning this into unbounded knapsack. Reconstruction recovers a concrete item selection.
 
 Time and memory are $O(nC)$ here. This is **pseudo-polynomial**, because capacity is a numeric magnitude rather than the number of input bits. We cap the table at two million cells.''')
@@ -177,15 +195,47 @@ print("Exact: ", dp_result.solution, "value", dp_result.objective)
 assert greedy_result.objective == 160 and dp_result.objective == 220
 # Predict: why does the highest value/weight item prevent the best pair?''')
 definitions('knapsack','simulated_annealing')
+md('''**Exercise.** At the greedy vector [1,1,0], which single-bit improvements are feasible? What happens if a proposal adds the third item anyway?
+
+**Worked solution.** Removing either selected item loses value. Adding the third gives weight 60 and the density repair drops it, returning to the identical parent. Exchanging the first item for the third gives weight 50 and value 220. The feasible neighborhood also permits deletion and addition, so every feasible subset can reach every other via the empty set.
+
+The DP uses $F(i,c)=\\max(F(i-1,c),v_i+F(i-1,c-w_i))$ when the item fits. Otherwise it copies the previous row. $F(0,c)=0$. At capacity 50 the last decision compares 160 with $120+F(2,20)=220$. Take item 3, subtract 30, take item 2, then stop at capacity zero. Item numbers in this calculation start at one.''')
+code(r'''parent = greedy_selection(trap)
+assert repair(trap, [1,1,1]) == parent
+assert trap.evaluate([0,1,1]) == dynamic_programming(trap).objective == 220
+for move, rule in [("flips","density"), ("flips","random"), ("feasible","none")]:
+    run = knapsack_annealing(trap, 100, seed=2, neighborhood=move, repair_rule=rule)
+    print(move, rule, run.objective, run.diagnostics)
+# At T=10 a loss of 10 is accepted for draws below exp(-1).
+assert 0.30 < math.exp(-10/10) < 0.50''')
 md('''## 9. Schedule operations sharing machines
 Each job contains ordered `(machine, duration)` operations. An operation cannot start before its predecessor finishes, and a machine handles one operation at a time. The objective is **makespan**, the time the last operation completes.
 
-Represent a candidate as job IDs with multiplicity: the kth occurrence of job j schedules that job's kth operation. A serial decoder appends the operation after both its job and its machine become available. Swapping tokens preserves multiplicities and feasibility. This simple decoder does not insert work into earlier machine gaps.
+Represent a candidate as job IDs with multiplicity: the kth occurrence of job j schedules that job's kth operation. A serial decoder appends the operation after both its job and its machine become available. Swapping tokens preserves multiplicities and feasibility. The insertion decoder instead scans the bookings on that machine for the earliest interval that fits. The same priority sequence can yield different machine orders and makespans.
 
 A lower bound is the maximum of all job durations and all machine workloads. It may be below the true optimum. A positive gap to this bound is **not** a measured optimality gap.''')
-definitions('problems','JobShop')
-definitions('scheduling','dispatch_order','job_order','shortest_processing_time')
-definitions('scheduling','random_search','simulated_annealing')
+definitions('problems','JobShop','validate_schedule')
+definitions('scheduling','schedule_objective','dispatch_order','job_order','shortest_processing_time')
+definitions('scheduling','random_search','swap_tokens','critical_moves','simulated_annealing')
+md('''**Worked insertion.** Job 0 books machine 0 for five units, then machine 1 from time 5 to 8. Job 1 needs machine 1 for two units before using machine 0. Predict both makespans for the priority list [0,0,1,1].
+
+**Solution.** Appending puts job 1 on machine 1 at time 8 and finishes it at 12. Insertion finds the free interval before time 5. Job 1 finishes on machine 0 at 7 and job 0 finishes at 8. Both schedules pass an operation-by-operation verifier. In a larger instance a changed machine order can change downstream choices, so test the decoder on many schedules.
+
+Critical guidance follows tight job or machine predecessors back from a last operation. It can promote a later job operation before a competing operation on that chain when its own predecessor permits. A quarter of proposals use uniform token swaps even when guidance is available. The extra decodes appear in each run's diagnostics.''')
+code(r'''gap_problem = JobShop((((0,5),(1,3)), ((1,2),(0,2))))
+priority = [0,0,1,1]
+fig, axes = plt.subplots(2, 1, figsize=(8, 3.8), sharex=True)
+for ax, decoder, expected in zip(axes, ["append","insertion"], [12,8]):
+    schedule = gap_problem.decode(priority, decoder)
+    assert validate_schedule(gap_problem, schedule) == expected
+    for op in schedule:
+        ax.barh(op["machine"], op["end"]-op["start"], left=op["start"], height=.55,
+                color=["#4356c9","#179482"][op["job"]])
+        ax.text((op["start"]+op["end"])/2, op["machine"], f'J{op["job"]}', ha="center", va="center", color="white")
+    ax.set(yticks=[0,1], yticklabels=["M0","M1"], title=f"{decoder} · makespan {expected}")
+axes[-1].set_xlabel("Time")
+fig.tight_layout()
+show_figure(fig, "04_decoder.svg")''')
 code(r'''schedule_problem = JobShop((((0,3),(1,2)), ((1,2),(0,4)), ((0,2),(1,3))), name="Three-job workshop")
 scheduled = jobshop_annealing(schedule_problem, budget=500, seed=0)
 print("Makespan:", scheduled.objective, "lower bound:", schedule_problem.lower_bound())
@@ -200,12 +250,10 @@ For minimization, reference gap is $100(f-r)/|r|$; for maximization it is $100(r
 
 Deterministic baselines run once; repeating them with arbitrary seed labels would not add independent evidence. Stochastic algorithms use the same list of seeds, but that does not mean they consume identical random events.''')
 definitions('problems','problem_from_dict','demo_problem')
-code(r'''REGISTRY = dict(tsp=TSP_METHODS,
-    knapsack=dict(greedy=greedy, random_search=knapsack_random_search, simulated_annealing=knapsack_annealing),
-    jobshop=dict(job_order=job_order, shortest_processing_time=shortest_processing_time,
-                 random_search=jobshop_random_search, simulated_annealing=jobshop_annealing))
-DETERMINISTIC = {"nearest_neighbor", "two_opt", "greedy", "job_order", "shortest_processing_time"}''')
-definitions('experiment','reference_for','gap_percent','run_experiment')
+code('REGISTRY = dict(tsp=TSP_METHODS,\n    knapsack='+assigned_value('knapsack','ALGORITHMS')+
+     ',\n    jobshop='+assigned_value('scheduling','ALGORITHMS')+')\nDETERMINISTIC = '+assigned_value('experiment','DETERMINISTIC'))
+definitions('cp_reference','solve_cp_sat','cp_reference')
+definitions('experiment','reference_for','gap_percent','target_hit','instance_hash','run_experiment')
 code(r'''case_tsp = run_experiment(route_problem, budget=800, seeds=[0,1,2])
 case_knapsack = run_experiment(demo_problem("knapsack",24), budget=800, seeds=[0,1,2])
 case_jobshop = run_experiment(demo_problem("jobshop",6), budget=800, seeds=[0,1,2])
@@ -217,7 +265,7 @@ for case in cases:
 md('''## 11. Inspect trajectories and variability
 Convergence traces are step functions: the best known value changes only after an evaluation finds an improvement. A method that stops early does not consume imaginary evaluations afterward. The exact reference is a separate horizontal guide, not a heuristic trajectory.
 
-Means and sample standard deviations describe these seeds on **this instance**. They do not establish a ranking across problem families. Deterministic rows have one run and displayed SD zero; that does not express certainty about performance on other instances.''')
+Means and sample standard deviations describe these seeds on **this instance**. They do not establish a ranking across problem families. A deterministic row has one observation per instance. The viewer labels it as one run. The numeric zero SD convention in exports carries no information about variation across instances.''')
 code(r'''fig, axes = plt.subplots(1,2,figsize=(12,4))
 for result in case_tsp["runs"]:
     if result["seed"] == 0:
@@ -230,17 +278,22 @@ axes[1].barh([r["algorithm"] for r in rows], [r["mean"] for r in rows], xerr=[r[
 axes[1].set(xlabel="Mean distance ± sample SD", title="Variability across solver seeds")
 fig.tight_layout()
 show_figure(fig, "02_comparison.svg")''')
-md('''## 12. A small tuning experiment without moving the goalposts
-Try three initial temperatures with identical budgets and seeds. This is a learning exercise on a training instance, not a statistically decisive experiment. If you choose settings from these results, evaluate them on separate instance seeds rather than reporting the tuning instance as unbiased evidence.''')
+md('''## 12. Choose a temperature before opening the evaluation set
+Compare three initial temperatures on training instances 31 and 37. Each temperature receives the same solver seeds and budget. Rank temperatures by their mean percentage gap per instance, with equal weight on the two instances. Freeze the winner before opening instances 29 and 41. The larger recorded suite uses its own fixed design and instance seeds.''')
 code(r'''tuning = []
 for temperature in [1.0, 10.0, 100.0]:
-    values = [tsp_annealing(route_problem, budget=400, seed=seed, temperature=temperature).objective for seed in [0,1,2]]
-    tuning.append(dict(temperature=temperature, mean=statistics.mean(values), stdev=statistics.stdev(values)))
+    instance_means = []
+    for instance_seed in [31,37]:
+        training = run_experiment(demo_problem("tsp",10,instance_seed), 400, [0,1,2],
+                                  algorithms=["simulated_annealing"], parameters={"simulated_annealing":{"temperature":temperature}})
+        instance_means.append(training["summary"][0]["mean_gap_percent"])
+    tuning.append(dict(temperature=temperature, mean_gap=statistics.mean(instance_means)))
 display(tuning)
-held_out = run_experiment(demo_problem("tsp",10,seed=29), budget=400, seeds=[0,1,2],
-                         algorithms=["two_opt","simulated_annealing"])
-print("Held-out instance:", held_out["instance"]["name"])
-# Exercise: explicitly pass your chosen temperature in parameters before drawing a tuning conclusion.''')
+chosen = min(tuning, key=lambda row: row["mean_gap"])["temperature"]
+for instance_seed in [29,41]:
+    held_out = run_experiment(demo_problem("tsp",10,instance_seed), 400, [0,1,2],
+        variants={"default": ("simulated_annealing", {}), "trained": ("simulated_annealing", {"temperature": chosen})})
+    print(held_out["instance"]["name"], "frozen T =", chosen, [(r["algorithm"], r["mean_gap_percent"]) for r in held_out["summary"]])''')
 md('''## 13. Bring your own instance
 JSON supports all three problem types. A small TSPLIB importer supports only symmetric `TYPE: TSP`, `EDGE_WEIGHT_TYPE: EUC_2D`, with node IDs 1..n. That metric rounds distance with `floor(d + 0.5)`, not Python's bankers rounding. ATSP, GEO, ATT and explicit matrices are rejected rather than silently misinterpreted.
 
@@ -257,9 +310,10 @@ md('''## 14. Preserve evidence and build the viewer
 Export the full experiment JSON, including seeds, settings and traces. Export one CSV row per search run for analysis in another tool. CSV excludes the exact reference's runtime from heuristic runtime; reference metadata remains explicit.
 
 Next, the entire HTML/CSS/JavaScript viewer is included as editable source. It draws the route, selected items or machine schedule, and plots progress and summary statistics. It has no CDN dependencies. Static files browse saved results; the local Python server enables new experiments.''')
-definitions('io','save_bundle','export_csv')
+definitions('io','save_bundle','export_csv','load_bundle')
 code(r'''save_bundle(cases, RUN_DIR/"results.json")
 export_csv(cases, RUN_DIR/"runs.csv")
+assert len(load_bundle(RUN_DIR/"results.json")["cases"]) == 3
 print("Saved results.json and runs.csv")''')
 html = (PACKAGE/'web/index.html').read_text()
 assert "'''" not in html
@@ -277,6 +331,9 @@ md('''## 15. Add a local experiment server
 The server exposes the same viewer at `/` and a bounded `POST /api/run` endpoint. Work is serialized so rapid clicks cannot run concurrent CPU-heavy experiments. The browser can generate synthetic instances, run the algorithms and download each experiment as JSON. Use the CLI for custom JSON/TSPLIB instances and larger benchmark sweeps.
 
 The next cell defines the server but does not start one. Set the flag in the following cell only when you want a local app. Binding to `127.0.0.1` keeps this a local teaching tool; it is not a production deployment.''')
+definitions('instances','structured_problem')
+plan = json.loads((PACKAGE/'comparisons.json').read_text())
+code('def comparison_plan():\n    return ' + pprint.pformat(plan, width=100, sort_dicts=False))
 definitions('server','make_server')
 code(r'''START_LOCAL_APP = False
 if START_LOCAL_APP:
@@ -293,33 +350,58 @@ The repository organizes these definitions into `problems.py`, `core.py`, per-pr
 If the package is available, compare notebook results with it. The notebook remains self-contained when it is absent. Exact-solver enumeration checks, budget accounting, representation invariants and API/browser tests belong in the test suite; benchmark scores alone are not correctness tests.''')
 code(r'''import importlib.util
 if importlib.util.find_spec("combinatorial_opt"):
-    from combinatorial_opt import tsp as packaged_tsp
-    from combinatorial_opt.problems import TSP as PackagedTSP
-    packaged_problem = PackagedTSP(route_problem.points)
-    packaged_result = packaged_tsp.simulated_annealing(packaged_problem, budget=600, seed=0)
-    assert packaged_result.solution == annealed.solution
-    assert packaged_result.history == annealed.history
+    from combinatorial_opt.experiment import run_experiment as package_experiment
+    from combinatorial_opt.problems import problem_from_dict as package_problem
+    from combinatorial_opt.design import comparison_plan as package_plan
+    assert package_plan() == comparison_plan()
+    comparisons = 0
+    for kind in ("tsp", "knapsack", "jobshop"):
+        for instance_seed in (31, 37):
+            model = demo_problem(kind, 6, instance_seed)
+            for cap in (1, 41):
+                variants = {name: (name,{}) for name in REGISTRY[kind]}
+                variants.update(comparison_plan()[kind]["variants"])
+                kwargs = dict(budget=cap, seeds=[0,2], variants=variants)
+                inline = run_experiment(model, **kwargs)
+                installed = package_experiment(package_problem(model.to_dict()), **kwargs)
+                assert inline["instance_sha256"] == installed["instance_sha256"]
+                assert inline["reference"]["value"] == installed["reference"]["value"]
+                for a,b in zip(inline["runs"], installed["runs"], strict=True):
+                    keys = ("algorithm","seed","objective","solution","history","parameters","evaluations",
+                            "delta_checks","full_evaluations","diagnostics","stop_reason","target_hit","target_evaluation","schedule")
+                    assert all(a.get(k) == b.get(k) for k in keys)
+                    comparisons += 1
+    print("Paired inline/package run records checked:", comparisons)
     print("Package cross-check passed.")
 else:
     print("Standalone notebook: all algorithms were built in the cells above.")
 assert len(cases) == 3 and all(c["runs"] for c in cases)
 assert START_LOCAL_APP is False or server_thread.is_alive()
 print("Completed the build: models → solvers → experiments → exports → viewer → local app.")''')
-md('''## Continue experimenting
-1. Find a TSP seed where nearest neighbor and 2-opt differ substantially. Explain the moves geometrically.
-2. Compare annealing schedules across at least five instance seeds, preserving all individual runs.
-3. Replace full TSP evaluations with edge deltas, but define a new accounting contract before comparing budgets.
-4. Add a third knapsack move and quantify how the repair rule changes exploration.
-5. Implement gap insertion in the job-shop decoder and re-check feasibility independently.
-6. Add OR-Tools as an optional reference. Record solver status and time limit; `FEASIBLE` does not mean `OPTIMAL`.
+md('''## Reproduce the held-out study
+The fast design in `configs/fast.json` crosses structures and sizes with three independent instance seeds. Each stochastic variant gets three solver seeds on **each** instance. For a paired comparison, take the difference between the two seed means on one instance, then summarize the independent instance differences within the same size and structure.
 
-**Scope:** this release implements symmetric Euclidean TSP, 0/1 knapsack and non-preemptive job-shop scheduling. CVRP, graph coloring, 3-opt, ALNS, branch-and-bound, and OR-Tools integration are future extensions, not implemented features. Timing measurements are educational and machine-dependent.
+At 500 candidate scores, feasible-exchange annealing attained the knapsack optimum in 22 of 72 runs, compared with 20 for density repair. Random removal returned to its parent less often but hit the optimum in only 15 runs. Counting different proposals alone would have favored the wrong repair rule.
 
-**Primary reference material:** [Google OR-Tools TSP guide](https://developers.google.com/optimization/routing/tsp), [Google job-shop modeling guide](https://developers.google.com/optimization/scheduling/job_shop), and [Reinelt's TSPLIB95 format specification](https://www.or.uni-bonn.de/lectures/ws17/co_exercises/programming/tsp/tsp95.pdf). These clarify problem contracts and interchange formats; the Python algorithms here are implemented directly for learning.''')
+The longer knapsack design reverses that ordering. Density repair hit the optimum in 103 of 240 runs, compared with 63 for feasible-exchange annealing. This design changes sizes, seeds and budget together. To isolate budget alone, rerun the same instances at both caps.
+
+On public FT06 the insertion decoder took the same SPT priorities from makespan 109 to 83. Under annealing the append, insertion and critical variants reached the certified target 55 in 0/3, 1/3 and 2/3 runs. Across the 12 generated scheduling instances, insertion with uniform swaps and critical guidance each hit the load-based target in 22/36 runs. The extra guiding decodes cost time. Three seeds on FT06 describe one instance.
+
+**Exercise with solution.** A run misses a target after 500 scores in 8 ms. Record `target_hit=False`, both first-hit fields null, and the observed 500 scores and 8 ms. In a group of three with two hits, report 2/3. A median of the two hit times describes successful runs only.
+
+Run `python tools/run_study.py --config configs/fast.json` for the full data. The calculations in this notebook run offline. The larger-tour comparator is a feasible tour from a separate three-seed search. A negative signed gap records an improvement over it. Held–Karp, knapsack DP and CP-SAT OPTIMAL give certified optima.''')
 
 for i, cell in enumerate(CELLS):
+    if 'PACKAGE_VERSION_LITERAL' in cell['source']:
+        cell['source'] = cell['source'].replace('PACKAGE_VERSION_LITERAL', assigned_value('__init__','__version__'))
     cell['id'] = f'lesson-{i+1:03}'
 notebook = dict(cells=CELLS, metadata=dict(kernelspec=dict(display_name='Python 3 (ipykernel)',language='python',name='python3'),language_info=dict(name='python',version='3.10')),nbformat=4,nbformat_minor=5)
 output = ROOT/'Build_Combinatorial_Opt_Step_by_Step.ipynb'
-output.write_text(json.dumps(notebook,indent=1,ensure_ascii=False)+'\n')
-print('Created',output.name,'with',sum(c['cell_type']=='code' for c in CELLS),'code cells and',sum(c['cell_type']=='markdown' for c in CELLS),'explanations')
+if '--check' in sys.argv:
+    saved = json.loads(output.read_text())['cells']
+    for a,b in zip(saved,CELLS,strict=True):
+        assert (a['id'],a['cell_type'],a['source']) == (b['id'],b['cell_type'],b['source']), b['id']
+    print('Notebook sources match the generator.')
+else:
+    output.write_text(json.dumps(notebook,indent=1,ensure_ascii=False)+'\n')
+    print('Created',output.name,'with',sum(c['cell_type']=='code' for c in CELLS),'code cells and',sum(c['cell_type']=='markdown' for c in CELLS),'explanations')

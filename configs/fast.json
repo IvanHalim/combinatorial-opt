@@ -1,0 +1,5 @@
+{
+  "name": "fast", "budget": 500, "instance_seeds": [101, 203, 307], "solver_seeds": [0, 1, 2],
+  "tsp_sizes": [14, 44], "knapsack_sizes": [28, 64], "capacity_fractions": [0.18, 0.50],
+  "jobshop_sizes": [[5, 4], [9, 6]], "reference_budget": 4000
+}

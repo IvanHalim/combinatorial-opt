@@ -1,5 +1,4 @@
 {
-  "status": "completed",
   "instances": 9,
   "search_runs": 150,
   "evaluation_budget": 2000,
@@ -22,5 +21,6 @@
     40
   ],
   "scaling_budget": 1000,
-  "caveat": "Synthetic instances; these measurements are not a general algorithm ranking. Bounds and exact optima are labeled separately."
+  "scaling_runs": 20,
+  "dashboard_cases": 58
 }

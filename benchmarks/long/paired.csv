@@ -1,0 +1,60 @@
+problem,structure,size,capacity_fraction,machines,reference_kind,factor,base,variant,instances,mean_gain_pp,median_gain_pp,min_gain_pp,max_gain_pp,better,tied,worse
+tsp,uniform,14,,,optimum,initialization,simulated_annealing,sa_random_start,6,0.04667035627746585,0.0,0.0,0.2631765479864215,2,4,0
+tsp,uniform,14,,,optimum,acceptance,simulated_annealing,sa_descent,6,-0.5067193597161304,-0.09505599496138747,-1.798805052471344,0.0,0,2,4
+tsp,uniform,14,,,optimum,cooling,simulated_annealing,sa_linear,6,0.09171863462309814,0.0,0.0,0.5166206283818415,2,4,0
+tsp,uniform,14,,,optimum,population,ga_12,ga_40,6,0.115956829450548,0.0,-1.051399115902663,1.6695583227108632,2,2,2
+tsp,uniform,14,,,optimum,scoring,two_opt,two_opt_delta,6,0.0,0.0,0.0,0.0,0,6,0
+tsp,clustered,14,,,optimum,initialization,simulated_annealing,sa_random_start,6,-0.05082003604532768,0.0,-0.3646421826815023,0.31936801776451473,2,2,2
+tsp,clustered,14,,,optimum,acceptance,simulated_annealing,sa_descent,6,-0.6450166656147905,-0.6652057329404419,-1.43092516244887,0.08114735555048974,1,0,5
+tsp,clustered,14,,,optimum,cooling,simulated_annealing,sa_linear,6,-0.024754025071024154,0.0,-0.22967150597663466,0.08114735555048974,1,4,1
+tsp,clustered,14,,,optimum,population,ga_12,ga_40,6,0.3724085150145908,0.41756726595833427,-0.15968400888225742,0.9786387649564905,4,1,1
+tsp,clustered,14,,,optimum,scoring,two_opt,two_opt_delta,6,0.0,0.0,0.0,0.0,0,6,0
+tsp,uniform,72,,,best_known_feasible,initialization,simulated_annealing,sa_random_start,6,-11.154752227411858,-11.270022019960983,-15.373209261136765,-5.632641808245818,0,0,6
+tsp,uniform,72,,,best_known_feasible,acceptance,simulated_annealing,sa_descent,6,6.101184264416735,5.609909903693506,3.1578736400098952,9.23800730764962,6,0,0
+tsp,uniform,72,,,best_known_feasible,cooling,simulated_annealing,sa_linear,6,-4.8057673858618815,-3.4858561328814632,-11.233154345233649,0.0,0,1,5
+tsp,uniform,72,,,best_known_feasible,population,ga_12,ga_40,6,1.626252287586602,1.7221530961221623,-0.06660841550291252,3.183480006187682,5,0,1
+tsp,uniform,72,,,best_known_feasible,scoring,two_opt,two_opt_delta,6,0.0,0.0,0.0,0.0,0,6,0
+tsp,clustered,72,,,best_known_feasible,initialization,simulated_annealing,sa_random_start,6,-8.234025411929279,-5.7712710133620755,-22.93219107913879,-2.2339003052537123,0,0,6
+tsp,clustered,72,,,best_known_feasible,acceptance,simulated_annealing,sa_descent,6,8.653932637450463,9.280020302849277,6.43998373917071,10.049288801098465,6,0,0
+tsp,clustered,72,,,best_known_feasible,cooling,simulated_annealing,sa_linear,6,-4.597408357661711,-4.943687848699273,-10.150410636111213,0.0,0,1,5
+tsp,clustered,72,,,best_known_feasible,population,ga_12,ga_40,6,0.05281391461716008,0.6142011369292306,-3.0906650233942727,2.1498826414850054,3,0,3
+tsp,clustered,72,,,best_known_feasible,scoring,two_opt,two_opt_delta,6,0.0,0.0,0.0,0.0,0,6,0
+knapsack,uncorrelated,48,0.18,,optimum,repair,simulated_annealing,sa_random_drop,6,-0.3574629845230649,-0.17277125086385625,-0.9609120521172638,0.0,0,3,3
+knapsack,uncorrelated,48,0.18,,optimum,feasible moves vs repaired flips,simulated_annealing,sa_exchange,6,-0.3308143274398372,-0.17277125086385625,-1.2052117263843647,0.0,0,3,3
+knapsack,uncorrelated,48,0.18,,optimum,acceptance on feasible moves,sa_exchange,exchange_descent,6,0.18093292242875808,0.0,0.0,0.6514657980456025,2,4,0
+knapsack,correlated,48,0.18,,optimum,repair,simulated_annealing,sa_random_drop,6,-0.5162160137817392,-0.07396449704142011,-2.0,0.0,0,3,3
+knapsack,correlated,48,0.18,,optimum,feasible moves vs repaired flips,simulated_annealing,sa_exchange,6,-0.14876913090155544,0.0,-0.9538461538461539,0.03164556962025317,2,3,1
+knapsack,correlated,48,0.18,,optimum,acceptance on feasible moves,sa_exchange,exchange_descent,6,0.1956894614635608,0.059171597633136105,0.0,0.7076923076923077,3,3,0
+knapsack,uncorrelated,48,0.5,,optimum,repair,simulated_annealing,sa_random_drop,6,-0.06436295470221953,-0.053691275167785234,-0.1397990388816077,0.0,0,3,3
+knapsack,uncorrelated,48,0.5,,optimum,feasible moves vs repaired flips,simulated_annealing,sa_exchange,6,-0.09525098559025041,-0.053691275167785234,-0.32432432432432434,0.0,0,3,3
+knapsack,uncorrelated,48,0.5,,optimum,acceptance on feasible moves,sa_exchange,exchange_descent,6,0.029124799767001604,0.0,0.0,0.17474879860200962,1,5,0
+knapsack,correlated,48,0.5,,optimum,repair,simulated_annealing,sa_random_drop,6,-0.6349630527716039,-0.5771911597208937,-1.3518406759203379,0.0,0,1,5
+knapsack,correlated,48,0.5,,optimum,feasible moves vs repaired flips,simulated_annealing,sa_exchange,6,0.03166709010552851,-0.08106638603876176,-0.21726010863005432,0.6924643584521384,2,0,4
+knapsack,correlated,48,0.5,,optimum,acceptance on feasible moves,sa_exchange,exchange_descent,6,0.07800162991368395,0.06129724432730162,-0.10158730158730156,0.34440344403444034,4,0,2
+knapsack,uncorrelated,100,0.18,,optimum,repair,simulated_annealing,sa_random_drop,6,-0.14386968992913143,-0.05153196500884857,-0.3943044906900329,0.0,0,1,5
+knapsack,uncorrelated,100,0.18,,optimum,feasible moves vs repaired flips,simulated_annealing,sa_exchange,6,-0.15607529290102953,-0.04769024391779977,-0.43155765340525964,0.0,0,1,5
+knapsack,uncorrelated,100,0.18,,optimum,acceptance on feasible moves,sa_exchange,exchange_descent,6,0.05021010656597598,0.032786885245901634,0.0,0.1281186783546865,3,3,0
+knapsack,correlated,100,0.18,,optimum,repair,simulated_annealing,sa_random_drop,6,-0.6798612299970219,-0.4925321502030814,-1.9087136929460582,0.0,0,2,4
+knapsack,correlated,100,0.18,,optimum,feasible moves vs repaired flips,simulated_annealing,sa_exchange,6,0.07155736716448592,0.07845934379457917,-0.17918676774638176,0.3002144388849178,3,1,2
+knapsack,correlated,100,0.18,,optimum,acceptance on feasible moves,sa_exchange,exchange_descent,6,0.267943329521776,0.2017812163596931,0.09681881051175656,0.5247813411078717,6,0,0
+knapsack,uncorrelated,100,0.5,,optimum,repair,simulated_annealing,sa_random_drop,6,-0.055623048287638976,0.0,-0.22351171287341498,0.0,0,4,2
+knapsack,uncorrelated,100,0.5,,optimum,feasible moves vs repaired flips,simulated_annealing,sa_exchange,6,-0.053598346931089065,0.0,-0.22351171287341498,0.012148208139299455,1,3,2
+knapsack,uncorrelated,100,0.5,,optimum,acceptance on feasible moves,sa_exchange,exchange_descent,6,0.0013498009043666052,0.0,0.0,0.008098805426199632,1,5,0
+knapsack,correlated,100,0.5,,optimum,repair,simulated_annealing,sa_random_drop,6,-0.10420729766213316,-0.02036082956624337,-0.339379754242247,0.005885815185403209,1,0,5
+knapsack,correlated,100,0.5,,optimum,feasible moves vs repaired flips,simulated_annealing,sa_exchange,6,0.3781283183030434,0.3913160429044653,0.018176310209027574,0.6963136337039204,6,0,0
+knapsack,correlated,100,0.5,,optimum,acceptance on feasible moves,sa_exchange,exchange_descent,6,0.12385085763056602,0.12932649328492354,0.06565204416592062,0.15303119482048264,6,0,0
+jobshop,balanced,6,,5,lower_bound,decoder on SPT,shortest_processing_time,spt_insertion,6,119.8671833641421,123.29749103942653,44.44444444444444,167.79661016949154,6,0,0
+jobshop,balanced,6,,5,lower_bound,decoder on annealing,simulated_annealing,sa_insertion,6,0.4952330508474567,0.0,0.0,2.0338983050847403,2,4,0
+jobshop,balanced,6,,5,lower_bound,critical moves,sa_insertion,sa_critical,6,-0.15625,0.0,-0.9375,0.0,0,5,1
+jobshop,bottleneck,6,,5,lower_bound,decoder on SPT,shortest_processing_time,spt_insertion,6,19.408763598341604,24.959150326797385,0.0,39.130434782608695,4,2,0
+jobshop,bottleneck,6,,5,lower_bound,decoder on annealing,simulated_annealing,sa_insertion,6,0.0,0.0,0.0,0.0,0,6,0
+jobshop,bottleneck,6,,5,lower_bound,critical moves,sa_insertion,sa_critical,6,0.0,0.0,0.0,0.0,0,6,0
+jobshop,balanced,12,,8,lower_bound,decoder on SPT,shortest_processing_time,spt_insertion,6,211.66637862845587,213.4848484848485,187.0689655172414,233.6448598130841,6,0,0
+jobshop,balanced,12,,8,lower_bound,decoder on annealing,simulated_annealing,sa_insertion,6,2.968417210062613,2.915360501567398,1.212121212121212,4.299065420560744,6,0,0
+jobshop,balanced,12,,8,lower_bound,critical moves,sa_insertion,sa_critical,6,-1.1303770005233813,-1.0862068965517242,-2.76923076923077,0.36697247706421976,1,0,5
+jobshop,bottleneck,12,,8,lower_bound,decoder on SPT,shortest_processing_time,spt_insertion,6,32.89830695267119,35.82349581111958,5.637254901960784,60.24096385542169,6,0,0
+jobshop,bottleneck,12,,8,lower_bound,decoder on annealing,simulated_annealing,sa_insertion,6,0.0,0.0,0.0,0.0,0,6,0
+jobshop,bottleneck,12,,8,lower_bound,critical moves,sa_insertion,sa_critical,6,0.0,0.0,0.0,0.0,0,6,0
+jobshop,FT06,6,,6,optimum,decoder on SPT,shortest_processing_time,spt_insertion,1,47.27272727272728,47.27272727272728,47.27272727272728,47.27272727272728,1,0,0
+jobshop,FT06,6,,6,optimum,decoder on annealing,simulated_annealing,sa_insertion,1,1.4545454545454546,1.4545454545454546,1.4545454545454546,1.4545454545454546,1,0,0
+jobshop,FT06,6,,6,optimum,critical moves,sa_insertion,sa_critical,1,0.0,0.0,0.0,0.0,0,1,0
